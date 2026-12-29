@@ -1,0 +1,4428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lộ Trình Luyện Nói IELTS 4.0 → 5.5</title>
+  <!-- Firebase Compat SDK v10.14.1 (App + Cloud Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <!-- LameJS: Nén MP3 trực tiếp trên trình duyệt (tương thích iPhone/Safari/Android/PC) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — Calm Minimalist Light UI
+       ========================================================================= */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      --teal: #0F766E;
+      --teal-hover: #115E59;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       2. LAYOUT & HEADER
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 16px 0;
+    }
+    .header-inner.narrow { max-width: 720px; }
+    .header-inner.wizard-bar { padding-bottom: 12px; }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .header-inner.wizard-bar .header-top { margin-bottom: 0; }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -4px;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-tab:hover { color: var(--text-primary); }
+    .nav-tab.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      flex: 1;
+    }
+    .main-container.narrow { max-width: 720px; }
+    .main-container.wizard-wrap {
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    /* =========================================================================
+       3. CARDS, BANNERS & PILLS
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-tight { padding: 14px 16px; }
+
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .pill-teal .pill-dot { background: #10B981; }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber-dark); border-color: var(--amber-border); }
+    .pill-amber .pill-dot { background: var(--amber); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .pill-slate { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border); }
+
+    .banner {
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .banner-teal { background: var(--teal-soft); border: 1px solid var(--teal-border); color: var(--teal-hover); }
+    .banner-blue { background: var(--blue-soft); border: 1px solid var(--blue-border); color: #1E40AF; }
+    .banner-amber { background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber-dark); }
+
+    /* =========================================================================
+       4. BUTTONS, INPUTS & CONTROLS
+       ========================================================================= */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--bg-subtle); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--teal-hover); border-color: var(--teal-hover); }
+
+    .btn-dark {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #FFFFFF;
+    }
+    .btn-dark:hover { background: #1E293B; }
+
+    .btn-danger-ghost {
+      background: transparent;
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-danger-ghost:hover { background: var(--danger-soft); }
+
+    .btn-full { width: 100%; }
+    .btn-lg { min-height: 52px; font-size: 15.5px; padding: 12px 24px; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: var(--radius-sm); }
+
+    .btn-icon {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .btn-icon:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+    .text-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--teal);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--teal); }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .field-group { margin-bottom: 16px; }
+
+    .error-msg {
+      font-size: 13px;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .segment-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .segment-btn {
+      appearance: none;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .segment-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* =========================================================================
+       5. LOGIN, WIZARD & READY GATE
+       ========================================================================= */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .wizard-progress-wrap { margin-bottom: 20px; }
+    .wizard-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .wizard-question {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .wizard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .week-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+    }
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) { .week-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) { .day-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .pill-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 8px 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--teal); color: var(--text-primary); }
+    .pill-btn.active { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .option-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .option-grid.cols-1 { grid-template-columns: 1fr; }
+    @media (max-width: 560px) { .option-grid, .option-grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .option-card {
+      appearance: none;
+      text-align: left;
+      padding: 13px 15px;
+      min-height: 54px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: inherit;
+    }
+    .option-card:hover { border-color: var(--border-strong); background: var(--bg-page); }
+    .option-card.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      box-shadow: inset 0 0 0 1px var(--teal);
+    }
+    .option-card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .option-card.active .option-card-title { color: var(--teal-hover); }
+    .option-card-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+
+    .topic-3col-header {
+      display: grid;
+      grid-template-columns: 1fr 96px 112px 38px;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+    .topic-3col-row {
+      display: grid;
+      grid-template-columns: 1fr 96px 112px 38px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 460px) {
+      .topic-3col-header { grid-template-columns: 1fr 78px 92px 36px; gap: 6px; font-size: 11px; }
+      .topic-3col-row { grid-template-columns: 1fr 78px 92px 36px; gap: 6px; }
+    }
+
+    .ready-gate {
+      text-align: center;
+      padding: 44px 20px;
+    }
+    .ready-question {
+      margin: 0 0 28px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .transition-card {
+      text-align: center;
+      padding: 32px 22px;
+    }
+    .transition-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .transition-next-box {
+      text-align: left;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 20px 0 22px;
+    }
+    .transition-next-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .transition-next-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 6px;
+    }
+    .transition-next-note {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       6. ACTIVE SESSION: LIVE TIMER & EXERCISE CARDS
+       ========================================================================= */
+    .timer-hero {
+      background: var(--bg-card);
+      border: 1.5px solid var(--teal);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .timer-digits {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .timer-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .exercise-card.is-done {
+      background: var(--bg-page);
+      border-color: var(--teal-border);
+    }
+    .exercise-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .check-box-btn {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-card);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-box-btn.checked {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .exercise-body { flex: 1; min-width: 0; }
+    .exercise-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 4px 0 4px;
+    }
+    .exercise-card.is-done .exercise-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .weak-drawer {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .weak-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .q-chip {
+      appearance: none;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .q-chip.is-weak {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       7. KPI, CHECKLIST, TEACHER TABLE & CODE BLOCK
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 680px) {
+      .kpi-grid, .kpi-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 560px) { .checklist-grid { grid-template-columns: repeat(3, 1fr); } }
+    .day-check-col {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .day-check-label { font-size: 12px; font-weight: 700; text-align: center; color: var(--text-secondary); }
+    .check-cell {
+      min-height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 4px;
+      text-align: center;
+    }
+    .check-cell.done {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+
+    .group-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      flex-wrap: wrap;
+    }
+    .group-row:last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .code-block {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 320px;
+      white-space: pre;
+    }
+
+    /* =========================================================================
+       8. MODAL & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.visible { display: block; }
+
+    /* =========================================================================
+       9. AUDIO RECORDER & TEACHER PLAYBACK
+       ========================================================================= */
+    .recorder-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .recorder-card.is-recording {
+      border-color: var(--danger);
+      background: #FFFDFD;
+    }
+    .recorder-card.is-ready {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      display: inline-block;
+      animation: recPulse 1.1s infinite ease-in-out;
+    }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .rec-timer-big {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .rec-segments-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .rec-seg-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .rec-seg-chip.latest {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
+    }
+    .audio-player-wrap {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .audio-player-wrap audio {
+      width: 100%;
+      height: 38px;
+      display: block;
+    }
+    .speed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .speed-btn {
+      appearance: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal()">
+    <div id="modal-content" class="modal-box"></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH FIREBASE CHÍNH THỨC (ĐÃ GẮN SẴN CHO GITHUB PAGES)
+    // =========================================================================
+    const MY_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBGrSWwPHzW9ZXeSjuJcOe-C7O9256F9I0",
+      authDomain: "speaking-learning-schedule.firebaseapp.com",
+      databaseURL: "https://speaking-learning-schedule-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "speaking-learning-schedule",
+      storageBucket: "speaking-learning-schedule.firebasestorage.app",
+      messagingSenderId: "296206427667",
+      appId: "1:296206427667:web:148e5964af9607269581e6",
+      measurementId: "G-F2CCMFEC63"
+    };
+
+    const TEACHER_PASSCODE = "2004";
+    const DEMO_DB_KEY = 'ielts_fb_demo_db_v5';
+    const SESSION_KEY = 'ielts_fb_session_v5';
+    const TEMP_FB_CONFIG_KEY = 'ielts_fb_temp_config_v5';
+
+    const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /classes/{classId} {
+      allow read, write: if true;
+    }
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+    match /activity_logs/{logId} {
+      allow read, create: if true;
+    }
+    match /recordings/{recId} {
+      allow read, write: if true;
+    }
+    match /recording_chunks/{chunkId} {
+      allow read, write: if true;
+    }
+  }
+}`;
+
+    // =========================================================================
+    // 1. HELPERS & DATE UTILITIES
+    // =========================================================================
+    function formatDateTimeVN(isoStr) {
+      if (!isoStr) return '';
+      try {
+        const d = new Date(isoStr);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        return `${dd}/${mm}/${yyyy} · ${hh}:${mi}`;
+      } catch (e) {
+        return isoStr;
+      }
+    }
+
+    function formatBytes(bytes) {
+      const b = Number(bytes) || 0;
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${Math.round(b / 1024)} KB`;
+      return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getOffsetDateStr(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function daysBetween(dateStrA, dateStrB) {
+      if (!dateStrA || !dateStrB) return 999;
+      const a = new Date(dateStrA + 'T00:00:00');
+      const b = new Date(dateStrB + 'T00:00:00');
+      return Math.round((b - a) / 86400000);
+    }
+
+    function slugifyName(str) {
+      return String(str || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    }
+
+    function makeStudentId(classId, name, phone3) {
+      return `${classId}_${slugifyName(name)}_${String(phone3).trim()}`;
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function clampNum(v, min, max) {
+      const n = parseInt(v, 10);
+      return isNaN(n) ? min : Math.max(min, Math.min(max, n));
+    }
+
+    function genId(prefix) {
+      return prefix + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function getPartInfo(week) {
+      if (week <= 3) return { part: 1, label: 'Part 1', unit: 'Câu', maxIntact: 6, maxMerge: 5, splitTarget: 5 };
+      if (week <= 6) return { part: 3, label: 'Part 3', unit: 'Câu', maxIntact: 4, maxMerge: 4, splitTarget: 3 };
+      return { part: 2, label: 'Part 2', unit: 'Cue Card', maxIntact: 4, maxMerge: 4, splitTarget: 3 };
+    }
+
+    function formatRange(unit, start, end) {
+      return start === end ? `${unit} ${start}` : `${unit} ${start}–${end}`;
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? (successMsg || 'Đã sao chép vào bộ nhớ tạm!') : 'Không thể sao chép tự động — hãy bôi đen để copy.');
+      } catch (e) {
+        showToast('Không thể sao chép tự động — hãy bôi đen để copy.');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('visible'), 3200);
+    }
+
+    function openModal(html) {
+      const box = document.getElementById('modal-content');
+      const bd = document.getElementById('modal-backdrop');
+      if (!box || !bd) return;
+      box.innerHTML = html;
+      bd.classList.add('open');
+    }
+
+    function closeModal() {
+      const bd = document.getElementById('modal-backdrop');
+      if (bd) bd.classList.remove('open');
+    }
+
+    // =========================================================================
+    // 2. DATA MODELS & DEMO DATABASE (LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    function createEmptyStudentState(defaultWeek) {
+      return {
+        currentWeek: defaultWeek || 1,
+        weekSetupDone: false,
+        currentDay: 1,
+        selectedSession: 1,
+        timeBudget: 30,
+        prevStatus: 'done',
+        topics: { prep: [], hw: [] },
+        setsDone: {},
+        chunkStage: {},
+        weakQuestions: {},
+        minutesByDate: {},
+        archivedWeeks: {},
+        completedTopicsLog: [],
+        recordingsMeta: {},
+        activeSessionPlan: null,
+        pendingTransition: null,
+        readyGatePending: false
+      };
+    }
+
+    function buildSeedClasses() {
+      return [
+        {
+          id: 'K1',
+          name: 'K1 — Tối T2/T5',
+          whitelistEnabled: false,
+          whitelist: [],
+          weeklyTemplates: {
+            "1": {
+              prepTopics: [
+                { id: 'tp_1', title: 'Hometown', count: 6, startNum: 1 },
+                { id: 'tp_2', title: 'Study & Work', count: 3, startNum: 1 },
+                { id: 'tp_3', title: 'Daily Routine', count: 6, startNum: 1 }
+              ],
+              hwTopics: [
+                { id: 'th_1', title: 'Hobbies', count: 4, startNum: 1 }
+              ]
+            },
+            "4": {
+              prepTopics: [
+                { id: 'tp_4a', title: 'Technology & Society', count: 6, startNum: 1 },
+                { id: 'tp_4b', title: 'Online Learning', count: 5, startNum: 1 },
+                { id: 'tp_4c', title: 'Social Media', count: 4, startNum: 1 }
+              ],
+              hwTopics: [
+                { id: 'th_4a', title: 'Environment', count: 4, startNum: 1 }
+              ]
+            },
+            "7": {
+              prepTopics: [
+                { id: 'tp_7a', title: 'Describe a Person', count: 5, startNum: 1 },
+                { id: 'tp_7b', title: 'Describe a Place', count: 5, startNum: 1 },
+                { id: 'tp_7c', title: 'Describe an Event', count: 5, startNum: 1 }
+              ],
+              hwTopics: [
+                { id: 'th_7a', title: 'Describe an Object', count: 3, startNum: 1 }
+              ]
+            }
+          },
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: 'K2',
+          name: 'K2 — Sáng T7',
+          whitelistEnabled: true,
+          whitelist: [
+            { name: 'Gia Huy', phone3: '109' },
+            { name: 'Lan Chi', phone3: '774' }
+          ],
+          weeklyTemplates: {},
+          updatedAt: new Date().toISOString()
+        }
+      ];
+    }
+
+    function computeStudentDoc(stu) {
+      const st = stu.state || createEmptyStudentState(1);
+      const today = getTodayDateStr();
+      const minsMap = st.minutesByDate || {};
+      const todayMinutes = minsMap[today] || 0;
+
+      let weeklyMinutes = 0;
+      for (let i = 0; i < 7; i++) {
+        const dKey = getOffsetDateStr(i);
+        weeklyMinutes += (minsMap[dKey] || 0);
+      }
+
+      const setsDoneObj = st.setsDone || {};
+      const setsDoneCount = Object.keys(setsDoneObj).filter(k => setsDoneObj[k]).length;
+
+      const weakObj = st.weakQuestions || {};
+      const weakList = Object.keys(weakObj).filter(k => weakObj[k]);
+      const recMetaObj = st.recordingsMeta || {};
+      const recordingsCount = Object.keys(recMetaObj).filter(k => recMetaObj[k]).length;
+
+      return {
+        id: stu.id,
+        classId: stu.classId,
+        name: stu.name,
+        phone3: stu.phone3,
+        currentWeek: st.currentWeek || 1,
+        currentDay: st.currentDay || 1,
+        selectedSession: st.selectedSession || 1,
+        todayMinutes,
+        weeklyMinutes,
+        setsDoneCount,
+        lastStudyDate: todayMinutes > 0 ? today : (stu.lastStudyDate || ''),
+        weakCount: weakList.length,
+        recordingsCount,
+        state: st,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function createInitialDemoDb() {
+      const today = getTodayDateStr();
+      const d1 = getOffsetDateStr(1);
+      const d2 = getOffsetDateStr(2);
+      const classes = buildSeedClasses();
+
+      const minhAnhState = {
+        ...createEmptyStudentState(1),
+        weekSetupDone: true,
+        currentDay: 3,
+        selectedSession: 2,
+        topics: {
+          prep: [
+            { id: 'p_ma1', title: 'Hometown', count: 6, startNum: 1 },
+            { id: 'p_ma2', title: 'Study & Work', count: 3, startNum: 1 },
+            { id: 'p_ma3', title: 'Daily Routine', count: 6, startNum: 1 }
+          ],
+          hw: [{ id: 'h_ma1', title: 'Hobbies', count: 4, startNum: 1 }]
+        },
+        setsDone: { d1_s1: true, d1_s2: true, d2_s1: true, d2_s2: true, d3_s1: true },
+        weakQuestions: { '1::prep::p_ma1::4': true, '1::prep::p_ma2::2': true },
+        minutesByDate: { [d2]: 60, [d1]: 60, [today]: 30 },
+        completedTopicsLog: [
+          { date: today, label: 'Set 1 (Sáng) · Ngày 3 · Tuần 1', mins: 30, summary: 'Study & Work (Câu 1–3), Daily Routine (Câu 1–6)' }
+        ]
+      };
+
+      const quocBaoState = {
+        ...createEmptyStudentState(1),
+        weekSetupDone: true,
+        currentDay: 2,
+        selectedSession: 2,
+        topics: {
+          prep: [
+            { id: 'p_qb1', title: 'Hometown', count: 6, startNum: 1 },
+            { id: 'p_qb2', title: 'Study & Work', count: 3, startNum: 1 }
+          ],
+          hw: [{ id: 'h_qb1', title: 'Hobbies', count: 4, startNum: 1 }]
+        },
+        setsDone: { d1_s1: true, d1_s2: true, d2_s1: true },
+        weakQuestions: { '1::prep::p_qb1::5': true },
+        minutesByDate: { [d2]: 90 },
+        completedTopicsLog: [
+          { date: d2, label: 'Set 1 (Sáng) · Ngày 2 · Tuần 1', mins: 30, summary: 'Hometown (Câu 1–6)' }
+        ]
+      };
+
+      const giaHuyState = {
+        ...createEmptyStudentState(7),
+        weekSetupDone: true,
+        currentDay: 2,
+        selectedSession: 1,
+        topics: {
+          prep: [
+            { id: 'p_gh1', title: 'Describe a Person', count: 4, startNum: 1 },
+            { id: 'p_gh2', title: 'Describe a Place', count: 3, startNum: 1 }
+          ],
+          hw: [{ id: 'h_gh1', title: 'Describe an Object', count: 3, startNum: 1 }]
+        },
+        setsDone: { d1_s1: true, d1_s2: true },
+        weakQuestions: { '7::prep::p_gh1::3': true },
+        minutesByDate: { [d1]: 60 },
+        completedTopicsLog: [
+          { date: d1, label: 'Set 2 (Tối) · Ngày 1 · Tuần 7', mins: 30, summary: 'Describe a Place (Cue Card 1–3)' }
+        ]
+      };
+
+      const students = {};
+      [
+        ['K1', 'Minh Anh', '482', minhAnhState, today],
+        ['K1', 'Quốc Bảo', '315', quocBaoState, d2],
+        ['K2', 'Gia Huy', '109', giaHuyState, d1]
+      ].forEach(([cid, name, p3, st, lastDate]) => {
+        const id = makeStudentId(cid, name, p3);
+        students[id] = computeStudentDoc({ id, classId: cid, name, phone3: p3, lastStudyDate: lastDate, state: st });
+      });
+
+      return { classes, students };
+    }
+
+    function loadDemoDb() {
+      try {
+        const raw = localStorage.getItem(DEMO_DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.classes) && parsed.classes.length && parsed.students) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      const init = createInitialDemoDb();
+      saveDemoDb(init);
+      return init;
+    }
+
+    function saveDemoDb(db) {
+      try { localStorage.setItem(DEMO_DB_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. APP STATE & LIVE TIMER STATE
+    // =========================================================================
+    const appState = {
+      role: null, // null | 'student' | 'teacher'
+      loginTab: 'student',
+      loginError: '',
+      loginForm: { classId: '', name: '', phone3: '' },
+
+      classes: [],
+      studentsMap: {},
+
+      // Student context
+      student: null, // { id, classId, name, phone3, lastStudyDate, state }
+      studentTab: 'today', // 'today' | 'control' | 'progress' | 'guide'
+      wizardStep: 0, // 0 (Intro) | 1 | 2 | 3 | 4 | 5 (Ready Gate)
+      wizardDraft: null,
+      openWeakBlocks: {},
+
+      // Teacher context
+      teacherTab: 'students', // 'students' | 'classes' | 'templates' | 'firebase'
+      teacherClassId: '',
+      teacherTemplateWeek: 1,
+      teacherSearch: ''
+    };
+
+    const timer = {
+      planKey: '',
+      totalSec: 1800,
+      remSec: 1800,
+      elapsedSec: 0,
+      running: false,
+      intervalId: null
+    };
+
+    function stopTimer() {
+      if (timer.intervalId) {
+        clearInterval(timer.intervalId);
+        timer.intervalId = null;
+      }
+      timer.running = false;
+    }
+
+    function initTimerForSet(plan, autoStart) {
+      if (!plan) return;
+      const key = `${plan.week}_${plan.day}_${plan.activeSet}_${plan.timeBudget}`;
+      if (timer.planKey !== key) {
+        stopTimer();
+        timer.planKey = key;
+        timer.totalSec = (plan.timeBudget || 30) * 60;
+        timer.remSec = timer.totalSec;
+        timer.elapsedSec = 0;
+      }
+      if (autoStart && !timer.running) {
+        startTimerInterval();
+      }
+    }
+
+    function startTimerInterval() {
+      if (timer.running) return;
+      if (timer.remSec <= 0) timer.remSec = timer.totalSec;
+      timer.running = true;
+      timer.intervalId = setInterval(() => {
+        if (timer.remSec > 0) {
+          timer.remSec--;
+          timer.elapsedSec++;
+          const el = document.getElementById('live-timer-digits');
+          const elSub = document.getElementById('live-timer-elapsed');
+          if (el) el.textContent = formatClock(timer.remSec);
+          if (elSub) {
+            elSub.textContent = `Đã luyện: ${Math.floor(timer.elapsedSec / 60)} phút · Mục tiêu: ${Math.round(timer.totalSec / 60)} phút`;
+          }
+          if (timer.remSec === 0) {
+            stopTimer();
+            showToast('Hết giờ phiên học! Bạn có thể bấm Hoàn thành phiên học & Lưu tiến độ.');
+            render();
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      if (timer.running) {
+        stopTimer();
+      } else {
+        startTimerInterval();
+      }
+      render();
+    }
+
+    function addOneMinute() {
+      timer.remSec += 60;
+      timer.totalSec += 60;
+      render();
+    }
+
+    function resetTimer() {
+      stopTimer();
+      const budget = (appState.student && appState.student.state && appState.student.state.timeBudget) || 30;
+      timer.totalSec = budget * 60;
+      timer.remSec = timer.totalSec;
+      timer.elapsedSec = 0;
+      render();
+    }
+
+    // =========================================================================
+    // 3B. VOICE RECORDER ENGINE (PAUSE/RESUME + UNDO LAST SEGMENT + MP3 + FIRESTORE)
+    // =========================================================================
+    const MAX_RECORD_SEC = 20 * 60; // Tối đa 20 phút
+    const TARGET_SAMPLE_RATE = 16000;
+    const CHUNK_BASE64_SIZE = 550000; // ~550KB mỗi mảnh (an toàn dưới giới hạn 1MB Firestore)
+    const demoAudioMemoryStore = {}; // Lưu tạm khi chạy chế độ Demo cục bộ
+    const loadedAudioUrlCache = {};  // Cache URL phát âm thanh đã tải về máy
+
+    const recState = {
+      planKey: '',
+      status: 'idle', // 'idle' | 'recording' | 'paused' | 'encoding' | 'uploading' | 'ready'
+      segments: [],   // [{ pcmParts: Int16Array[], sampleCount: number, durationSec: number }]
+      totalSec: 0,
+      progressPct: 0,
+      statusNote: '',
+      localPreviewUrl: '',
+      stream: null,
+      audioCtx: null,
+      sourceNode: null,
+      processorNode: null,
+      uiTickId: null
+    };
+
+    function getCurrentRecSlotKey(plan) {
+      if (!plan) return '';
+      return `w${plan.week}_d${plan.day}_s${plan.activeSet}`;
+    }
+
+    function getCurrentRecDocId(studentId, plan) {
+      return `${studentId}_${getCurrentRecSlotKey(plan)}`;
+    }
+
+    function syncRecStateWithPlan(plan) {
+      const key = getCurrentRecSlotKey(plan);
+      if (recState.planKey !== key) {
+        cleanupRecorderHardware();
+        if (recState.localPreviewUrl) {
+          try { URL.revokeObjectURL(recState.localPreviewUrl); } catch (e) {}
+          recState.localPreviewUrl = '';
+        }
+        recState.planKey = key;
+        recState.segments = [];
+        recState.totalSec = 0;
+        recState.progressPct = 0;
+        recState.statusNote = '';
+        const st = appState.student && appState.student.state;
+        const existing = st && st.recordingsMeta && st.recordingsMeta[key];
+        recState.status = existing ? 'ready' : 'idle';
+      }
+    }
+
+    function cleanupRecorderHardware() {
+      if (recState.uiTickId) {
+        clearInterval(recState.uiTickId);
+        recState.uiTickId = null;
+      }
+      if (recState.processorNode) {
+        try { recState.processorNode.disconnect(); } catch (e) {}
+        recState.processorNode.onaudioprocess = null;
+        recState.processorNode = null;
+      }
+      if (recState.sourceNode) {
+        try { recState.sourceNode.disconnect(); } catch (e) {}
+        recState.sourceNode = null;
+      }
+      if (recState.audioCtx) {
+        try { recState.audioCtx.close(); } catch (e) {}
+        recState.audioCtx = null;
+      }
+      if (recState.stream) {
+        try { recState.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        recState.stream = null;
+      }
+    }
+
+    function resetRecorderFull() {
+      cleanupRecorderHardware();
+      if (recState.localPreviewUrl) {
+        try { URL.revokeObjectURL(recState.localPreviewUrl); } catch (e) {}
+        recState.localPreviewUrl = '';
+      }
+      recState.planKey = '';
+      recState.status = 'idle';
+      recState.segments = [];
+      recState.totalSec = 0;
+      recState.progressPct = 0;
+      recState.statusNote = '';
+    }
+
+    function downsampleTo16kInt16(float32Buffer, inputRate) {
+      if (inputRate <= TARGET_SAMPLE_RATE) {
+        const out = new Int16Array(float32Buffer.length);
+        for (let i = 0; i < float32Buffer.length; i++) {
+          const s = Math.max(-1, Math.min(1, float32Buffer[i]));
+          out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        }
+        return out;
+      }
+      const ratio = inputRate / TARGET_SAMPLE_RATE;
+      const newLen = Math.round(float32Buffer.length / ratio);
+      const out = new Int16Array(newLen);
+      let offsetResult = 0;
+      let offsetBuffer = 0;
+      while (offsetResult < newLen) {
+        const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+        let accum = 0;
+        let count = 0;
+        for (let i = offsetBuffer; i < nextOffsetBuffer && i < float32Buffer.length; i++) {
+          accum += float32Buffer[i];
+          count++;
+        }
+        const avg = count ? (accum / count) : 0;
+        const clamped = Math.max(-1, Math.min(1, avg));
+        out[offsetResult] = clamped < 0 ? clamped * 0x8000 : clamped * 0x7FFF;
+        offsetResult++;
+        offsetBuffer = nextOffsetBuffer;
+      }
+      return out;
+    }
+
+    function recomputeRecTotalSec() {
+      let totalSamples = 0;
+      recState.segments.forEach(seg => {
+        seg.durationSec = seg.sampleCount / TARGET_SAMPLE_RATE;
+        totalSamples += seg.sampleCount;
+      });
+      recState.totalSec = totalSamples / TARGET_SAMPLE_RATE;
+    }
+
+    async function recStartOrResume() {
+      if (recState.status === 'recording' || recState.status === 'encoding' || recState.status === 'uploading') return;
+      if (recState.totalSec >= MAX_RECORD_SEC) {
+        showToast('Đã đạt giới hạn tối đa 20 phút cho bản ghi âm này.');
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Trình duyệt này không hỗ trợ ghi âm micro.');
+        return;
+      }
+
+      try {
+        if (!recState.stream || !recState.audioCtx) {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const audioCtx = new AudioCtx();
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
+          const sourceNode = audioCtx.createMediaStreamSource(stream);
+          const processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
+
+          processorNode.onaudioprocess = (ev) => {
+            if (recState.status !== 'recording') return;
+            const seg = recState.segments[recState.segments.length - 1];
+            if (!seg) return;
+            const input = ev.inputBuffer.getChannelData(0);
+            const pcm16 = downsampleTo16kInt16(input, audioCtx.sampleRate);
+            seg.pcmParts.push(pcm16);
+            seg.sampleCount += pcm16.length;
+            recomputeRecTotalSec();
+            if (recState.totalSec >= MAX_RECORD_SEC) {
+              recPause(true);
+              showToast('Đã đạt giới hạn tối đa 20 phút — tự động tạm dừng. Hãy bấm Xong & Lưu bản ghi.');
+            }
+          };
+
+          sourceNode.connect(processorNode);
+          processorNode.connect(audioCtx.destination);
+
+          recState.stream = stream;
+          recState.audioCtx = audioCtx;
+          recState.sourceNode = sourceNode;
+          recState.processorNode = processorNode;
+        } else if (recState.audioCtx.state === 'suspended') {
+          await recState.audioCtx.resume();
+        }
+
+        // Bắt đầu một đoạn ghi mới (để hỗ trợ nút Xóa đoạn vừa ghi gần nhất)
+        recState.segments.push({ pcmParts: [], sampleCount: 0, durationSec: 0 });
+        recState.status = 'recording';
+
+        if (recState.uiTickId) clearInterval(recState.uiTickId);
+        recState.uiTickId = setInterval(() => {
+          const el = document.getElementById('rec-live-clock');
+          const elSeg = document.getElementById('rec-live-seg-info');
+          if (el) el.textContent = formatClock(recState.totalSec);
+          if (elSeg) {
+            const curSeg = recState.segments[recState.segments.length - 1];
+            elSeg.textContent = `Đang ghi Đoạn ${recState.segments.length} (${formatClock(curSeg ? curSeg.durationSec : 0)}) · Tối đa 20:00`;
+          }
+        }, 250);
+
+        render();
+      } catch (err) {
+        cleanupRecorderHardware();
+        showToast('Không mở được micro — vui lòng cho phép quyền sử dụng Micro trên trình duyệt.');
+      }
+    }
+
+    function recPause(silent) {
+      if (recState.status !== 'recording') return;
+      if (recState.uiTickId) {
+        clearInterval(recState.uiTickId);
+        recState.uiTickId = null;
+      }
+      recomputeRecTotalSec();
+      // Nếu đoạn vừa bấm quá ngắn (< 0.15s) thì bỏ luôn
+      const last = recState.segments[recState.segments.length - 1];
+      if (last && last.sampleCount < TARGET_SAMPLE_RATE * 0.15) {
+        recState.segments.pop();
+        recomputeRecTotalSec();
+      }
+      recState.status = recState.segments.length ? 'paused' : 'idle';
+      if (!silent) showToast('Đã tạm dừng ghi âm. Bạn có thể bấm Tiếp tục để ghi nối tiếp hoặc Xóa đoạn vừa ghi.');
+      render();
+    }
+
+    function recUndoLastSegment() {
+      if (recState.status === 'recording') recPause(true);
+      if (!recState.segments.length) return;
+      const removedIdx = recState.segments.length;
+      recState.segments.pop();
+      recomputeRecTotalSec();
+      recState.status = recState.segments.length ? 'paused' : 'idle';
+      showToast(`Đã xóa Đoạn ${removedIdx}. Các đoạn trước đó vẫn được giữ nguyên!`);
+      render();
+    }
+
+    function recStartFreshReRecord() {
+      cleanupRecorderHardware();
+      if (recState.localPreviewUrl) {
+        try { URL.revokeObjectURL(recState.localPreviewUrl); } catch (e) {}
+        recState.localPreviewUrl = '';
+      }
+      recState.segments = [];
+      recState.totalSec = 0;
+      recState.status = 'idle';
+      recState.progressPct = 0;
+      recState.statusNote = '';
+      render();
+    }
+
+    function encodeWavFallback(samples, sampleRate) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, samples.length * 2, true);
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++, offset += 2) {
+        view.setInt16(offset, samples[i], true);
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    async function encodeSegmentsToMp3Async(segments, onProgress) {
+      let totalSamples = 0;
+      segments.forEach(s => { totalSamples += s.sampleCount; });
+      const merged = new Int16Array(totalSamples);
+      let offset = 0;
+      segments.forEach(s => {
+        s.pcmParts.forEach(part => {
+          merged.set(part, offset);
+          offset += part.length;
+        });
+      });
+
+      if (typeof window.lamejs === 'undefined' || !window.lamejs.Mp3Encoder) {
+        if (onProgress) onProgress(100);
+        return { blob: encodeWavFallback(merged, TARGET_SAMPLE_RATE), mime: 'audio/wav', ext: 'wav' };
+      }
+
+      const encoder = new window.lamejs.Mp3Encoder(1, TARGET_SAMPLE_RATE, 32); // 32kbps mono 16kHz (~240KB/phút)
+      const mp3Chunks = [];
+      const blockSize = 1152;
+      const batchFrames = 40; // ~46080 mẫu (~2.8s audio) mỗi lượt để không đơ giao diện
+
+      for (let i = 0; i < merged.length; i += blockSize * batchFrames) {
+        const end = Math.min(merged.length, i + blockSize * batchFrames);
+        for (let j = i; j < end; j += blockSize) {
+          const slice = merged.subarray(j, Math.min(end, j + blockSize));
+          const mp3buf = encoder.encodeBuffer(slice);
+          if (mp3buf.length > 0) mp3Chunks.push(new Uint8Array(mp3buf));
+        }
+        if (onProgress) onProgress(Math.min(99, Math.round((end / merged.length) * 100)));
+        await new Promise(r => setTimeout(r, 0));
+      }
+
+      const tail = encoder.flush();
+      if (tail.length > 0) mp3Chunks.push(new Uint8Array(tail));
+      if (onProgress) onProgress(100);
+
+      return { blob: new Blob(mp3Chunks, { type: 'audio/mp3' }), mime: 'audio/mp3', ext: 'mp3' };
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || '');
+          const idx = res.indexOf(',');
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function base64ToBlob(base64, mime) {
+      const binStr = atob(base64);
+      const len = binStr.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+      return new Blob([bytes], { type: mime || 'audio/mp3' });
+    }
+
+    async function uploadRecordingChunked(recId, meta, blob, onProgress) {
+      const b64 = await blobToBase64(blob);
+      const totalChunks = Math.max(1, Math.ceil(b64.length / CHUNK_BASE64_SIZE));
+      const fullMeta = { ...meta, totalChunks, sizeBytes: blob.size };
+
+      if (fb.connected && fb.db) {
+        // Xóa mảnh cũ thừa (nếu trước đó ghi đè bản dài hơn)
+        try {
+          const prevDoc = await fb.db.collection('recordings').doc(recId).get();
+          if (prevDoc.exists) {
+            const oldTotal = prevDoc.data().totalChunks || 0;
+            for (let k = totalChunks; k < oldTotal; k++) {
+              await fb.db.collection('recording_chunks').doc(`${recId}_c${k}`).delete().catch(() => {});
+            }
+          }
+        } catch (e) {}
+
+        for (let i = 0; i < totalChunks; i++) {
+          const slice = b64.slice(i * CHUNK_BASE64_SIZE, (i + 1) * CHUNK_BASE64_SIZE);
+          await fb.db.collection('recording_chunks').doc(`${recId}_c${i}`).set({
+            recId,
+            index: i,
+            data: slice
+          });
+          if (onProgress) onProgress(Math.round(((i + 1) / totalChunks) * 100));
+        }
+
+        await fb.db.collection('recordings').doc(recId).set(fullMeta);
+      } else {
+        demoAudioMemoryStore[recId] = { meta: fullMeta, blob };
+        if (onProgress) onProgress(100);
+      }
+      return fullMeta;
+    }
+
+    async function loadRecordingBlob(recId, mime) {
+      if (loadedAudioUrlCache[recId]) return loadedAudioUrlCache[recId];
+
+      let blob = null;
+      if (fb.connected && fb.db) {
+        const metaSnap = await fb.db.collection('recordings').doc(recId).get();
+        if (!metaSnap.exists) throw new Error('Không tìm thấy tệp ghi âm trên máy chủ.');
+        const meta = metaSnap.data();
+        const total = meta.totalChunks || 1;
+        const parts = [];
+        for (let i = 0; i < total; i++) {
+          const cSnap = await fb.db.collection('recording_chunks').doc(`${recId}_c${i}`).get();
+          if (!cSnap.exists) throw new Error('Tệp ghi âm bị thiếu mảnh dữ liệu.');
+          parts.push(cSnap.data().data || '');
+        }
+        blob = base64ToBlob(parts.join(''), meta.mime || mime || 'audio/mp3');
+      } else if (demoAudioMemoryStore[recId]) {
+        blob = demoAudioMemoryStore[recId].blob;
+      } else {
+        throw new Error('Bản ghi âm mẫu chỉ khả dụng trong phiên hiện tại khi dùng chế độ Demo.');
+      }
+
+      const url = URL.createObjectURL(blob);
+      loadedAudioUrlCache[recId] = url;
+      return url;
+    }
+
+    async function deleteRecordingById(recId, studentId, slotKey) {
+      if (loadedAudioUrlCache[recId]) {
+        try { URL.revokeObjectURL(loadedAudioUrlCache[recId]); } catch (e) {}
+        delete loadedAudioUrlCache[recId];
+      }
+      delete demoAudioMemoryStore[recId];
+
+      if (fb.connected && fb.db) {
+        try {
+          const metaSnap = await fb.db.collection('recordings').doc(recId).get();
+          const total = metaSnap.exists ? (metaSnap.data().totalChunks || 0) : 0;
+          for (let i = 0; i < total; i++) {
+            await fb.db.collection('recording_chunks').doc(`${recId}_c${i}`).delete().catch(() => {});
+          }
+          await fb.db.collection('recordings').doc(recId).delete().catch(() => {});
+        } catch (e) {}
+      }
+
+      const s = appState.studentsMap[studentId];
+      if (s && s.state && s.state.recordingsMeta && s.state.recordingsMeta[slotKey]) {
+        delete s.state.recordingsMeta[slotKey];
+        const updated = computeStudentDoc(s);
+        appState.studentsMap[studentId] = updated;
+        if (fb.connected && fb.db) {
+          await fb.db.collection('students').doc(studentId).set(updated, { merge: true }).catch(() => {});
+        } else {
+          const db = loadDemoDb();
+          db.students[studentId] = updated;
+          saveDemoDb(db);
+        }
+      }
+    }
+
+    async function recFinishAndSave() {
+      if (recState.status === 'recording') recPause(true);
+      if (!recState.segments.length || recState.totalSec < 1) {
+        showToast('Bản ghi âm quá ngắn (cần ít nhất 1 giây).');
+        return;
+      }
+
+      cleanupRecorderHardware();
+      const stu = appState.student;
+      const st = stu.state;
+      const plan = st.activeSessionPlan || generateActiveSessionPlan(st);
+      const slotKey = getCurrentRecSlotKey(plan);
+      const recId = getCurrentRecDocId(stu.id, plan);
+
+      try {
+        recState.status = 'encoding';
+        recState.progressPct = 0;
+        recState.statusNote = `Đang ghép ${recState.segments.length} đoạn & nén MP3...`;
+        render();
+
+        const { blob, mime, ext } = await encodeSegmentsToMp3Async(recState.segments, (pct) => {
+          recState.progressPct = pct;
+          const el = document.getElementById('rec-progress-text');
+          if (el) el.textContent = `${recState.statusNote} ${pct}%`;
+        });
+
+        recState.status = 'uploading';
+        recState.progressPct = 0;
+        recState.statusNote = 'Đang lưu bản ghi âm lên hệ thống...';
+        render();
+
+        const nowIso = new Date().toISOString();
+        const setLabel = plan.activeSet === 1 ? 'Set 1 (Sáng)' : 'Set 2 (Tối)';
+        const meta = {
+          recId,
+          slotKey,
+          studentId: stu.id,
+          classId: stu.classId,
+          studentName: stu.name,
+          week: plan.week,
+          day: plan.day,
+          session: plan.activeSet,
+          label: `${setLabel} · Ngày ${plan.day} · Tuần ${plan.week}`,
+          durationSec: Math.round(recState.totalSec),
+          segmentsCount: recState.segments.length,
+          mime,
+          ext,
+          recordedAt: nowIso
+        };
+
+        const savedMeta = await uploadRecordingChunked(recId, meta, blob, (pct) => {
+          recState.progressPct = pct;
+          const el = document.getElementById('rec-progress-text');
+          if (el) el.textContent = `${recState.statusNote} ${pct}%`;
+        });
+
+        if (recState.localPreviewUrl) {
+          try { URL.revokeObjectURL(recState.localPreviewUrl); } catch (e) {}
+        }
+        recState.localPreviewUrl = URL.createObjectURL(blob);
+        loadedAudioUrlCache[recId] = recState.localPreviewUrl;
+
+        if (!st.recordingsMeta) st.recordingsMeta = {};
+        st.recordingsMeta[slotKey] = savedMeta;
+        recState.segments = [];
+        recState.status = 'ready';
+        recState.statusNote = '';
+
+        await syncStudent();
+        showToast('Đã ghép & lưu bản ghi âm thành công!');
+        render();
+      } catch (err) {
+        recState.status = 'paused';
+        showToast('Lỗi khi lưu bản ghi âm: ' + (err.message || 'Kiểm tra kết nối mạng'));
+        render();
+      }
+    }
+
+    async function loadStudentSelfPreviewAudio(recId, mime) {
+      try {
+        const btn = document.getElementById('btn-load-self-audio');
+        if (btn) { btn.disabled = true; btn.textContent = 'Đang tải âm thanh...'; }
+        const url = await loadRecordingBlob(recId, mime);
+        recState.localPreviewUrl = url;
+        render();
+      } catch (err) {
+        showToast(err.message || 'Không tải được bản ghi âm.');
+        render();
+      }
+    }
+
+    async function teacherLoadAndPlayRecording(recId, mime) {
+      const wrap = document.getElementById(`t-rec-player-${recId}`);
+      if (!wrap) return;
+      wrap.innerHTML = `<div class="section-desc" style="padding:6px 0;">Đang tải tệp âm thanh từ Firebase...</div>`;
+      try {
+        const url = await loadRecordingBlob(recId, mime);
+        wrap.innerHTML = `
+          <div class="audio-player-wrap">
+            <audio id="t-audio-${esc(recId)}" controls autoplay src="${url}"></audio>
+            <div class="speed-row">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Tốc độ:</span>
+                ${[1, 1.25, 1.5].map(sp => `<button type="button" class="speed-btn ${sp === 1 ? 'active' : ''}" onclick="setTeacherAudioSpeed('${esc(recId)}', ${sp}, this)">${sp}x</button>`).join('')}
+              </div>
+              <a href="${url}" download="${esc(recId)}.mp3" class="text-link" style="font-size:12.5px;">Tải về (.mp3)</a>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        wrap.innerHTML = `<div class="error-msg" style="margin:6px 0 0;">${esc(err.message || 'Không tải được tệp ghi âm.')}</div>`;
+      }
+    }
+
+    function setTeacherAudioSpeed(recId, speed, btnEl) {
+      const audio = document.getElementById(`t-audio-${recId}`);
+      if (audio) audio.playbackRate = speed;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+    }
+
+    async function teacherDownloadRecording(recId, mime, ext, studentName, slotKey) {
+      try {
+        showToast('Đang chuẩn bị tệp tải xuống...');
+        const url = await loadRecordingBlob(recId, mime);
+        const safeName = slugifyName(studentName) || 'hoc_vien';
+        const safeExt = (ext || 'mp3').replace(/[^a-z0-9]/gi, '') || 'mp3';
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${safeName}_${slotKey || recId}.${safeExt}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Đã tải bản ghi âm xuống máy.');
+      } catch (err) {
+        showToast(err.message || 'Không tải được bản ghi âm.');
+      }
+    }
+
+    async function teacherDeleteRecordingFromModal(recId, studentId, slotKey) {
+      await deleteRecordingById(recId, studentId, slotKey);
+      showToast('Đã xóa tệp ghi âm để giải phóng dung lượng.');
+      openStudentDetailModal(studentId);
+      render();
+    }
+
+    // =========================================================================
+    // 4. FIREBASE CLOUD FIRESTORE SYNC & LOCAL FALLBACK
+    // =========================================================================
+    const fb = {
+      connected: false,
+      db: null,
+      projectId: '',
+      source: 'demo',
+      errorText: '',
+      unsubClasses: null,
+      unsubStudents: null
+    };
+
+    function getActiveFirebaseConfig() {
+      try {
+        const tempRaw = localStorage.getItem(TEMP_FB_CONFIG_KEY);
+        if (tempRaw) {
+          const parsed = JSON.parse(tempRaw);
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            return { cfg: parsed, source: 'temp' };
+          }
+        }
+      } catch (e) {}
+      if (MY_FIREBASE_CONFIG && MY_FIREBASE_CONFIG.apiKey && MY_FIREBASE_CONFIG.projectId) {
+        return { cfg: MY_FIREBASE_CONFIG, source: 'hardcoded' };
+      }
+      return { cfg: null, source: 'demo' };
+    }
+
+    function shouldSkipLiveRerender() {
+      const el = document.activeElement;
+      if (!el) return false;
+      const tag = el.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    }
+
+    async function initFirebaseAndListeners() {
+      const { cfg, source } = getActiveFirebaseConfig();
+      if (!cfg || typeof window.firebase === 'undefined') {
+        const demo = loadDemoDb();
+        appState.classes = demo.classes;
+        appState.studentsMap = demo.students;
+        fb.connected = false;
+        fb.source = 'demo';
+        return;
+      }
+
+      try {
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+        fb.db = app.firestore();
+        fb.connected = true;
+        fb.projectId = cfg.projectId;
+        fb.source = source;
+        fb.errorText = '';
+
+        await new Promise((resolve) => {
+          let classesLoaded = false;
+          let studentsLoaded = false;
+          let settled = false;
+          const finish = () => {
+            if (!settled) {
+              settled = true;
+              resolve();
+            }
+          };
+          const timeoutId = setTimeout(finish, 6000);
+
+          if (fb.unsubClasses) fb.unsubClasses();
+          fb.unsubClasses = fb.db.collection('classes').onSnapshot(
+            (snap) => {
+              const arr = [];
+              snap.forEach(doc => arr.push({ id: doc.id, ...doc.data() }));
+              arr.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+              appState.classes = arr;
+              if (!classesLoaded) {
+                classesLoaded = true;
+                if (studentsLoaded) { clearTimeout(timeoutId); finish(); }
+              } else if (!shouldSkipLiveRerender()) {
+                render();
+              }
+            },
+            (err) => {
+              fb.errorText = err.message || 'Lỗi đọc danh sách lớp từ Firestore';
+              clearTimeout(timeoutId);
+              finish();
+            }
+          );
+
+          if (fb.unsubStudents) fb.unsubStudents();
+          fb.unsubStudents = fb.db.collection('students').onSnapshot(
+            (snap) => {
+              const map = {};
+              snap.forEach(doc => { map[doc.id] = { id: doc.id, ...doc.data() }; });
+              appState.studentsMap = map;
+              if (!studentsLoaded) {
+                studentsLoaded = true;
+                if (classesLoaded) { clearTimeout(timeoutId); finish(); }
+              } else if (appState.role === 'teacher' && !shouldSkipLiveRerender()) {
+                render();
+              }
+            },
+            (err) => {
+              fb.errorText = err.message || 'Lỗi đọc dữ liệu học viên từ Firestore';
+              clearTimeout(timeoutId);
+              finish();
+            }
+          );
+        });
+      } catch (err) {
+        fb.connected = false;
+        fb.errorText = err.message || 'Không thể khởi tạo Firebase';
+        const demo = loadDemoDb();
+        appState.classes = demo.classes;
+        appState.studentsMap = demo.students;
+      }
+    }
+
+    async function syncStudent() {
+      if (!appState.student) return;
+      const doc = computeStudentDoc(appState.student);
+      appState.student = doc;
+      appState.studentsMap[doc.id] = doc;
+
+      if (fb.connected && fb.db) {
+        try {
+          await fb.db.collection('students').doc(doc.id).set(doc, { merge: true });
+        } catch (err) {
+          fb.errorText = err.message || 'Lỗi lưu tiến độ lên Firestore';
+        }
+      } else {
+        const db = loadDemoDb();
+        db.students[doc.id] = doc;
+        saveDemoDb(db);
+      }
+    }
+
+    async function saveClassDoc(cls) {
+      const payload = { ...cls, updatedAt: new Date().toISOString() };
+      const idx = appState.classes.findIndex(c => c.id === payload.id);
+      if (idx >= 0) appState.classes[idx] = payload;
+      else appState.classes.push(payload);
+
+      if (fb.connected && fb.db) {
+        try {
+          await fb.db.collection('classes').doc(payload.id).set(payload, { merge: true });
+        } catch (err) {
+          fb.errorText = err.message || 'Lỗi lưu lớp học lên Firestore';
+        }
+      } else {
+        const db = loadDemoDb();
+        db.classes = appState.classes;
+        saveDemoDb(db);
+      }
+    }
+
+    async function deleteClassDoc(classId) {
+      appState.classes = appState.classes.filter(c => c.id !== classId);
+      if (appState.teacherClassId === classId) {
+        appState.teacherClassId = appState.classes.length ? appState.classes[0].id : '';
+      }
+      if (fb.connected && fb.db) {
+        try {
+          await fb.db.collection('classes').doc(classId).delete();
+        } catch (err) {}
+      } else {
+        const db = loadDemoDb();
+        db.classes = appState.classes;
+        saveDemoDb(db);
+      }
+    }
+
+    async function deleteStudentDoc(studentId) {
+      delete appState.studentsMap[studentId];
+      if (fb.connected && fb.db) {
+        try {
+          await fb.db.collection('students').doc(studentId).delete();
+        } catch (err) {}
+      } else {
+        const db = loadDemoDb();
+        delete db.students[studentId];
+        saveDemoDb(db);
+      }
+    }
+
+    async function logActivity(entry) {
+      if (fb.connected && fb.db) {
+        try {
+          await fb.db.collection('activity_logs').add({
+            ...entry,
+            createdAt: new Date().toISOString()
+          });
+        } catch (err) {}
+      }
+    }
+
+    // =========================================================================
+    // 5. PEDAGOGICAL ENGINE (CHUNKING, SPACED REPETITION & SESSION PLANNER)
+    // =========================================================================
+    function buildChunksForTopics(topics, section, info) {
+      const valid = (topics || []).filter(t => (t.title || '').trim() !== '' && clampNum(t.count, 1, 25) > 0);
+      const rawChunks = [];
+
+      valid.forEach(t => {
+        const count = clampNum(t.count, 1, 25);
+        const start = clampNum(t.startNum, 1, 50);
+        if (count <= info.maxIntact) {
+          const items = [];
+          for (let q = start; q < start + count; q++) {
+            items.push({ section, topicId: t.id, topicTitle: t.title, qNum: q });
+          }
+          rawChunks.push({
+            id: `${section}_${t.id}_full`,
+            title: `${t.title} (${formatRange(info.unit, start, start + count - 1)})`,
+            count,
+            items
+          });
+        } else {
+          let cursor = start;
+          let partIdx = 1;
+          let rem = count;
+          while (rem > 0) {
+            const take = rem <= info.maxIntact ? rem : info.splitTarget;
+            const items = [];
+            for (let q = cursor; q < cursor + take; q++) {
+              items.push({ section, topicId: t.id, topicTitle: t.title, qNum: q });
+            }
+            rawChunks.push({
+              id: `${section}_${t.id}_p${partIdx}`,
+              title: `${t.title} — Phần ${partIdx} (${formatRange(info.unit, cursor, cursor + take - 1)})`,
+              count: take,
+              items
+            });
+            cursor += take;
+            rem -= take;
+            partIdx++;
+          }
+        }
+      });
+
+      // Gom các chủ đề quá ngắn (1–2 câu) cạnh nhau nếu tổng không vượt maxMerge
+      const merged = [];
+      for (let i = 0; i < rawChunks.length; i++) {
+        const cur = rawChunks[i];
+        if (
+          cur.count <= 2 &&
+          merged.length > 0 &&
+          merged[merged.length - 1].count + cur.count <= info.maxMerge
+        ) {
+          const prev = merged[merged.length - 1];
+          prev.id += `__${cur.id}`;
+          prev.title += ` + ${cur.title}`;
+          prev.count += cur.count;
+          prev.items = prev.items.concat(cur.items);
+        } else {
+          merged.push({ ...cur, items: cur.items.slice() });
+        }
+      }
+      return merged;
+    }
+
+    function getWeakItemsForWeek(st) {
+      const week = st.currentWeek || 1;
+      const weakMap = st.weakQuestions || {};
+      const out = [];
+      Object.keys(weakMap).forEach(k => {
+        if (!weakMap[k]) return;
+        const parts = k.split('::');
+        if (parts.length !== 4) return;
+        const [wkStr, section, topicId, qNumStr] = parts;
+        if (parseInt(wkStr, 10) !== week) return;
+        const list = (st.topics && st.topics[section]) || [];
+        const found = list.find(t => t.id === topicId);
+        out.push({
+          week,
+          section,
+          topicId,
+          topicTitle: found ? found.title : 'Chủ đề',
+          qNum: parseInt(qNumStr, 10) || 1
+        });
+      });
+      return out;
+    }
+
+    function generateActiveSessionPlan(st) {
+      const week = st.currentWeek || 1;
+      const day = st.currentDay || 1;
+      const activeSet = st.selectedSession || 1;
+      const timeBudget = st.timeBudget || 30;
+      const prevStatus = st.prevStatus || 'done';
+      const info = getPartInfo(week);
+
+      const prepChunks = buildChunksForTopics((st.topics && st.topics.prep) || [], 'prep', info);
+      const hwChunks = buildChunksForTopics((st.topics && st.topics.hw) || [], 'hw', info);
+      const weakItems = getWeakItemsForWeek(st);
+      const allPrepItems = prepChunks.reduce((acc, c) => acc.concat(c.items), []);
+
+      const set1Blocks = [];
+      const set2Blocks = [];
+
+      // --- SET 1 (SÁNG): Ôn giãn cách tuần cũ + Ôn sau giấc ngủ ---
+      if (week > 1) {
+        const prevW = week - 1;
+        const prev3W = week > 3 ? week - 3 : null;
+        const archivedPrev = st.archivedWeeks && st.archivedWeeks[String(prevW)];
+        const prevTopicNames = archivedPrev && archivedPrev.topics && archivedPrev.topics.prep
+          ? archivedPrev.topics.prep.map(t => t.title).filter(Boolean).slice(0, 2).join(', ')
+          : '';
+        set1Blocks.push({
+          id: `w${week}_d${day}_s1_spaced`,
+          tag: 'Ôn giãn cách tuần cũ',
+          tagStyle: 'pill-blue',
+          mins: 6,
+          title: prev3W
+            ? `Khởi động nhanh: Tuần ${prevW} & Tuần ${prev3W}${prevTopicNames ? ' (' + prevTopicNames + ')' : ''}`
+            : `Khởi động nhanh: Ôn lại Tuần ${prevW}${prevTopicNames ? ' (' + prevTopicNames + ')' : ''}`,
+          note: 'Trích 12–15% thời lượng đầu phiên sáng để nhắc lại phản xạ dài hạn trước khi vào bài tuần này.',
+          items: [],
+          done: false
+        });
+      }
+
+      if (prevStatus === 'missed' && prepChunks.length) {
+        const catchChunk = prepChunks[(day - 1) % prepChunks.length];
+        set1Blocks.push({
+          id: `w${week}_d${day}_s1_catchup`,
+          tag: 'Ưu tiên bù bài nợ',
+          tagStyle: 'pill-amber',
+          mins: 12,
+          title: `Bù cụm còn nợ: ${catchChunk.title}`,
+          note: 'Phiên trước chưa kịp hoàn thành — xử lý trọn cụm này trước để giữ liền mạch tuần học.',
+          items: catchChunk.items,
+          done: false
+        });
+      }
+
+      if (prepChunks.length) {
+        const sleepIdx = day === 1 ? 0 : (day - 2) % prepChunks.length;
+        const sleepChunk = prepChunks[sleepIdx];
+        set1Blocks.push({
+          id: `w${week}_d${day}_s1_sleep`,
+          tag: day === 1 ? 'Nạp cụm đầu tuần' : 'Ôn sau giấc ngủ',
+          tagStyle: 'pill-teal',
+          mins: 14,
+          title: sleepChunk.title,
+          note: day === 1
+            ? 'Trả lời thành tiếng từng câu theo đúng mạch chủ đề, chưa cần trau chuốt quá mức.'
+            : 'Ôn lại ngay sau giấc ngủ để củng cố trí nhớ dài hạn và tăng độ trôi chảy.',
+          items: sleepChunk.items,
+          done: false
+        });
+      }
+
+      if (day >= 5 && allPrepItems.length) {
+        set1Blocks.push({
+          id: `w${week}_d${day}_s1_interleave`,
+          tag: 'Trộn đề xen kẽ',
+          tagStyle: 'pill-blue',
+          mins: 10,
+          title: `Phản xạ trộn ngẫu nhiên các chủ đề Tuần ${week}`,
+          note: 'Chọn ngẫu nhiên 1–2 câu từ mỗi chủ đề để tập chuyển mạch nhanh như phòng thi thật.',
+          items: allPrepItems.slice(0, 8),
+          done: false
+        });
+      } else if (prepChunks.length > 1) {
+        const secIdx = day % prepChunks.length;
+        const secChunk = prepChunks[secIdx];
+        set1Blocks.push({
+          id: `w${week}_d${day}_s1_reinforce`,
+          tag: 'Lặp lại giãn cách',
+          tagStyle: 'pill-slate',
+          mins: 10,
+          title: secChunk.title,
+          note: 'Nói lại vòng 2 với tốc độ tự nhiên hơn, tập trung nối câu mượt mà.',
+          items: secChunk.items,
+          done: false
+        });
+      }
+
+      // --- SET 2 (TỐI): Học mới trước khi ngủ + Bài tập về nhà ---
+      if (prepChunks.length) {
+        const newIdx = (day - 1) % prepChunks.length;
+        const newChunk = prepChunks[newIdx];
+        set2Blocks.push({
+          id: `w${week}_d${day}_s2_new`,
+          tag: day <= 4 ? 'Học mới trước khi ngủ' : 'Tổng ôn cuối tuần',
+          tagStyle: 'pill-teal',
+          mins: hwChunks.length ? 16 : 20,
+          title: newChunk.title,
+          note: day <= 4
+            ? 'Nạp ý và nói thành tiếng trọn cụm này vào buổi tối để não bộ củng cố trong lúc ngủ.'
+            : 'Trả lời trọn mạch không nhìn ghi chú, tự bấm giờ giữ nhịp đều.',
+          items: newChunk.items,
+          done: false
+        });
+      }
+
+      if (hwChunks.length) {
+        const hwChunk = hwChunks[(day - 1) % hwChunks.length];
+        set2Blocks.push({
+          id: `w${week}_d${day}_s2_hw`,
+          tag: 'Bài tập về nhà · Khung giờ riêng',
+          tagStyle: 'pill-blue',
+          mins: 14,
+          title: hwChunk.title,
+          note: 'Tách riêng chủ đề bài về nhà để tránh nhiễu ý với bài trên lớp.',
+          items: hwChunk.items,
+          done: false
+        });
+      } else if (prepChunks.length > 1) {
+        const altChunk = prepChunks[day % prepChunks.length];
+        set2Blocks.push({
+          id: `w${week}_d${day}_s2_alt`,
+          tag: 'Củng cố vòng 2',
+          tagStyle: 'pill-slate',
+          mins: 10,
+          title: altChunk.title,
+          note: 'Ôn nhanh cụm kế tiếp để chuẩn bị cho buổi sáng hôm sau.',
+          items: altChunk.items,
+          done: false
+        });
+      }
+
+      if (weakItems.length && (day >= 4 || activeSet === 2)) {
+        const targetArr = day >= 5 ? set1Blocks : set2Blocks;
+        targetArr.push({
+          id: `w${week}_d${day}_weak`,
+          tag: 'Xử lý câu còn vấp',
+          tagStyle: 'pill-amber',
+          mins: 8,
+          title: `Ôn kỹ ${weakItems.length} câu đã đánh dấu vấp`,
+          note: 'Luyện chậm từng câu còn ngập ngừng cho tới khi nói trôi chảy 2 lần liên tiếp.',
+          items: weakItems,
+          done: false
+        });
+      }
+
+      // Cân chỉnh thời lượng theo quỹ 15 phút hoặc 30 phút
+      const fitBlocks = (blocks) => {
+        if (!blocks.length) return [];
+        const picked = timeBudget <= 15 ? blocks.slice(0, 2) : blocks;
+        const rawSum = picked.reduce((s, b) => s + (b.mins || 10), 0) || 1;
+        let allocated = 0;
+        return picked.map((b, idx) => {
+          const isLast = idx === picked.length - 1;
+          const m = isLast ? Math.max(4, timeBudget - allocated) : Math.max(4, Math.round((b.mins / rawSum) * timeBudget));
+          allocated += m;
+          return { ...b, mins: m };
+        });
+      };
+
+      return {
+        week,
+        day,
+        activeSet,
+        timeBudget,
+        sets: {
+          1: { label: 'Set 1 (Sáng)', blocks: fitBlocks(set1Blocks) },
+          2: { label: 'Set 2 (Tối)', blocks: fitBlocks(set2Blocks) }
+        }
+      };
+    }
+
+    // =========================================================================
+    // 6. AUTH & STUDENT WIZARD ACTIONS
+    // =========================================================================
+    function initWizardDraftFromState(st) {
+      appState.wizardStep = 0;
+      const existingPrep = (st.topics && st.topics.prep && st.topics.prep.length)
+        ? JSON.parse(JSON.stringify(st.topics.prep))
+        : [{ id: genId('p'), title: '', count: 5, startNum: 1 }];
+      const existingHw = (st.topics && st.topics.hw && st.topics.hw.length)
+        ? JSON.parse(JSON.stringify(st.topics.hw))
+        : [];
+      appState.wizardDraft = {
+        currentWeek: st.currentWeek || 1,
+        currentDay: st.currentDay || 1,
+        selectedSession: st.selectedSession || 1,
+        timeBudget: st.timeBudget || 30,
+        prevStatus: st.prevStatus || 'done',
+        prep: existingPrep,
+        hw: existingHw
+      };
+    }
+
+    async function handleStudentLogin(e) {
+      e.preventDefault();
+      const classId = (document.getElementById('login-class').value || '').trim();
+      const name = (document.getElementById('login-name').value || '').trim();
+      const phone3 = (document.getElementById('login-phone3').value || '').trim();
+      appState.loginForm = { classId, name, phone3 };
+
+      if (!classId) {
+        appState.loginError = 'Vui lòng chọn lớp học.';
+        render();
+        return;
+      }
+      if (!name) {
+        appState.loginError = 'Vui lòng nhập họ và tên của bạn.';
+        render();
+        return;
+      }
+      if (!/^\d{3}$/.test(phone3)) {
+        appState.loginError = 'Vui lòng nhập đúng 3 chữ số cuối số điện thoại (VD: 482).';
+        render();
+        return;
+      }
+
+      const cls = appState.classes.find(c => c.id === classId);
+      if (!cls) {
+        appState.loginError = 'Lớp học không tồn tại.';
+        render();
+        return;
+      }
+
+      if (cls.whitelistEnabled) {
+        const matched = (cls.whitelist || []).some(
+          w => slugifyName(w.name) === slugifyName(name) && String(w.phone3).trim() === phone3
+        );
+        if (!matched) {
+          appState.loginError = `Tên "${name}" (${phone3}) chưa có trong danh sách lớp ${cls.name}. Vui lòng kiểm tra lại chính tả hoặc báo giáo viên.`;
+          render();
+          return;
+        }
+      }
+
+      const studentId = makeStudentId(classId, name, phone3);
+      let stu = appState.studentsMap[studentId];
+
+      if (!stu && fb.connected && fb.db) {
+        try {
+          const snap = await fb.db.collection('students').doc(studentId).get();
+          if (snap.exists) stu = { id: snap.id, ...snap.data() };
+        } catch (err) {}
+      }
+
+      if (!stu) {
+        stu = computeStudentDoc({
+          id: studentId,
+          classId,
+          name,
+          phone3,
+          lastStudyDate: '',
+          state: createEmptyStudentState(1)
+        });
+      } else {
+        stu.state = { ...createEmptyStudentState(1), ...(stu.state || {}) };
+      }
+
+      appState.role = 'student';
+      appState.student = stu;
+      appState.loginError = '';
+
+      if (!stu.state.weekSetupDone) {
+        initWizardDraftFromState(stu.state);
+      } else if (!stu.state.pendingTransition) {
+        stu.state.readyGatePending = true;
+      }
+
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ role: 'student', studentId: stu.id }));
+      } catch (err) {}
+
+      await syncStudent();
+      render();
+    }
+
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      const pass = (document.getElementById('teacher-pass').value || '').trim();
+      if (pass !== TEACHER_PASSCODE) {
+        appState.loginError = 'Mật mã giáo viên chưa chính xác.';
+        render();
+        return;
+      }
+      appState.role = 'teacher';
+      appState.loginError = '';
+      appState.teacherTab = 'students';
+      if (appState.classes.length && !appState.teacherClassId) {
+        appState.teacherClassId = appState.classes[0].id;
+      }
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ role: 'teacher' }));
+      } catch (err) {}
+      render();
+    }
+
+    function handleLogout() {
+      stopTimer();
+      resetRecorderFull();
+      appState.role = null;
+      appState.student = null;
+      appState.wizardDraft = null;
+      appState.loginError = '';
+      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      render();
+    }
+
+    function wizardNext() {
+      const d = appState.wizardDraft;
+      if (appState.wizardStep === 0) {
+        appState.wizardStep = 1;
+      } else if (appState.wizardStep === 1) {
+        appState.wizardStep = 2;
+      } else if (appState.wizardStep === 2) {
+        const validPrep = d.prep.filter(t => (t.title || '').trim() !== '');
+        if (!validPrep.length) {
+          showToast('Vui lòng nhập ít nhất 1 chủ đề bài tập trên lớp.');
+          return;
+        }
+        d.prep = validPrep;
+        appState.wizardStep = 3;
+      } else if (appState.wizardStep === 3) {
+        d.hw = d.hw.filter(t => (t.title || '').trim() !== '');
+        appState.wizardStep = 4;
+      } else if (appState.wizardStep === 4) {
+        appState.wizardStep = 5; // Clean Ready Gate
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function wizardBack() {
+      if (appState.wizardStep > 0) {
+        appState.wizardStep--;
+        render();
+      }
+    }
+
+    function wizardLoadTeacherSample() {
+      const stu = appState.student;
+      const d = appState.wizardDraft;
+      const cls = appState.classes.find(c => c.id === stu.classId);
+      const tpl = cls && cls.weeklyTemplates && cls.weeklyTemplates[String(d.currentWeek)];
+      if (!tpl) { showToast('Tuần này chưa có đề mẫu từ giáo viên.'); return; }
+      d.prep = (tpl.prepTopics || []).map(t => ({ id: genId('p'), title: t.title, count: clampNum(t.count, 1, 25), startNum: clampNum(t.startNum, 1, 50) }));
+      d.hw = (tpl.hwTopics || []).map(t => ({ id: genId('h'), title: t.title, count: clampNum(t.count, 1, 25), startNum: clampNum(t.startNum, 1, 50) }));
+      if (!d.prep.length) d.prep.push({ id: genId('p'), title: '', count: 5, startNum: 1 });
+      showToast(`Đã điền đề mẫu Tuần ${d.currentWeek} — bạn có thể chỉnh lại số câu còn lại.`);
+      render();
+    }
+
+    async function beginSessionFromReadyGate() {
+      const st = appState.student.state;
+      if (!st.weekSetupDone && appState.wizardDraft) {
+        const d = appState.wizardDraft;
+        st.currentWeek = d.currentWeek;
+        st.topics = {
+          prep: d.prep.filter(t => (t.title || '').trim() !== ''),
+          hw: d.hw.filter(t => (t.title || '').trim() !== '')
+        };
+        st.currentDay = d.currentDay;
+        st.selectedSession = d.selectedSession;
+        st.timeBudget = d.timeBudget;
+        st.prevStatus = d.prevStatus;
+        st.weekSetupDone = true;
+      }
+      st.readyGatePending = false;
+      st.pendingTransition = null;
+      st.activeSessionPlan = generateActiveSessionPlan(st);
+      appState.studentTab = 'today';
+
+      initTimerForSet(st.activeSessionPlan, true);
+      await syncStudent();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleBlockDone(blockIdx) {
+      const st = appState.student.state;
+      const setObj = st.activeSessionPlan && st.activeSessionPlan.sets[st.activeSessionPlan.activeSet];
+      if (!setObj || !setObj.blocks[blockIdx]) return;
+      setObj.blocks[blockIdx].done = !setObj.blocks[blockIdx].done;
+      syncStudent();
+      render();
+    }
+
+    function toggleWeakDrawer(blockId) {
+      appState.openWeakBlocks[blockId] = !appState.openWeakBlocks[blockId];
+      render();
+    }
+
+    function toggleWeakQuestion(week, section, topicId, qNum) {
+      const st = appState.student.state;
+      if (!st.weakQuestions) st.weakQuestions = {};
+      const key = `${week}::${section}::${topicId}::${qNum}`;
+      if (st.weakQuestions[key]) delete st.weakQuestions[key];
+      else st.weakQuestions[key] = true;
+      syncStudent();
+      render();
+    }
+
+    function openConfirmFinishModal() {
+      const st = appState.student.state;
+      const plan = st.activeSessionPlan || generateActiveSessionPlan(st);
+      const slotKey = getCurrentRecSlotKey(plan);
+      const recMeta = st.recordingsMeta && st.recordingsMeta[slotKey];
+
+      if (!recMeta) {
+        showToast('Bắt buộc: Vui lòng ghi âm và bấm "Xong & Lưu bản ghi" trước khi hoàn thành phiên học.');
+        const recEl = document.getElementById('session-recorder-card');
+        if (recEl) recEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const setObj = plan.sets[plan.activeSet];
+      const total = setObj ? setObj.blocks.length : 0;
+      const done = setObj ? setObj.blocks.filter(b => b.done).length : 0;
+      const elapsedMins = Math.max(1, Math.round(timer.elapsedSec / 60) || plan.timeBudget);
+      const setLabel = plan.activeSet === 1 ? 'Set 1 (Sáng)' : 'Set 2 (Tối)';
+
+      openModal(`
+        <h3 class="section-title" style="font-size:18px; margin-bottom:8px;">Bạn có chắc chắn muốn hoàn thành phiên học này chưa?</h3>
+        <p class="section-desc" style="margin-bottom:16px;">
+          Xác nhận để tránh bấm nhầm sang đợt học tiếp theo.
+        </p>
+        <div class="group-row" style="margin-bottom:12px;">
+          <div>
+            <strong>${setLabel} · Ngày thứ ${plan.day} · Tuần ${plan.week}</strong>
+            <div class="section-desc">Thời lượng ghi nhận: <strong>${elapsedMins} phút</strong> · Đã tick: <strong>${done}/${total} chặng</strong></div>
+            <div class="section-desc" style="color:var(--teal); font-weight:600; margin-top:2px;">✓ Đã đính kèm bản ghi âm (${formatClock(recMeta.durationSec || 0)})</div>
+          </div>
+        </div>
+        ${done < total ? `
+          <div class="banner banner-amber" style="margin-bottom:16px;">
+            <div>Bạn vẫn còn <strong>${total - done} chặng</strong> chưa đánh dấu hoàn thành. Nếu vẫn muốn lưu và kết thúc phiên này, bấm xác nhận bên dưới.</div>
+          </div>
+        ` : ''}
+        <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:18px;">
+          <button type="button" class="btn" onclick="closeModal()">Chưa, quay lại luyện tiếp</button>
+          <button type="button" class="btn btn-primary" onclick="confirmCompleteSession()">Chắc chắn, lưu tiến độ</button>
+        </div>
+      `);
+    }
+
+    async function confirmCompleteSession() {
+      closeModal();
+      const st = appState.student.state;
+      const plan = st.activeSessionPlan || generateActiveSessionPlan(st);
+      const setObj = plan.sets[plan.activeSet];
+      const elapsedMins = Math.max(1, Math.round(timer.elapsedSec / 60) || plan.timeBudget);
+      stopTimer();
+      resetRecorderFull();
+
+      const today = getTodayDateStr();
+      const setLabel = plan.activeSet === 1 ? 'Set 1 (Sáng)' : 'Set 2 (Tối)';
+      if (!st.setsDone) st.setsDone = {};
+      st.setsDone[`d${plan.day}_s${plan.activeSet}`] = true;
+
+      if (!st.minutesByDate) st.minutesByDate = {};
+      st.minutesByDate[today] = (st.minutesByDate[today] || 0) + elapsedMins;
+
+      const summary = (setObj && setObj.blocks)
+        ? setObj.blocks.map(b => b.title).slice(0, 3).join(', ')
+        : '';
+
+      if (!st.completedTopicsLog) st.completedTopicsLog = [];
+      st.completedTopicsLog.unshift({
+        date: today,
+        label: `${setLabel} · Ngày ${plan.day} · Tuần ${plan.week}`,
+        mins: elapsedMins,
+        summary
+      });
+      if (st.completedTopicsLog.length > 30) st.completedTopicsLog.length = 30;
+
+      // Tính đợt học tiếp theo
+      let nextSet = 1;
+      let nextDay = plan.day;
+      let nextWeek = plan.week;
+      let isEndOfWeek = false;
+
+      if (plan.activeSet === 1) {
+        nextSet = 2;
+        nextDay = plan.day;
+      } else if (plan.day < 6) {
+        nextSet = 1;
+        nextDay = plan.day + 1;
+      } else {
+        isEndOfWeek = true;
+        nextWeek = plan.week >= 11 ? 1 : plan.week + 1;
+        nextDay = 1;
+        nextSet = 1;
+      }
+
+      st.pendingTransition = {
+        completedLabel: `${setLabel} · Ngày thứ ${plan.day} · Tuần ${plan.week}`,
+        minsLogged: elapsedMins,
+        isEndOfWeek,
+        nextSet,
+        nextDay,
+        nextWeek,
+        nextLabel: `Set ${nextSet} (${nextSet === 1 ? 'Sáng' : 'Tối'}) · Ngày thứ ${nextDay} · Tuần ${nextWeek}`
+      };
+
+      await syncStudent();
+      await logActivity({
+        studentId: appState.student.id,
+        classId: appState.student.classId,
+        studentName: appState.student.name,
+        week: plan.week,
+        day: plan.day,
+        session: plan.activeSet,
+        minutes: elapsedMins
+      });
+
+      showToast('Đã lưu tiến độ thành công!');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function proceedToNextSession() {
+      const st = appState.student.state;
+      const tr = st.pendingTransition;
+      if (!tr) return;
+
+      if (tr.isEndOfWeek) {
+        await completeWeekAndStartNext();
+        return;
+      }
+
+      resetRecorderFull();
+      st.currentDay = tr.nextDay;
+      st.selectedSession = tr.nextSet;
+      st.prevStatus = 'done';
+      st.pendingTransition = null;
+      st.activeSessionPlan = null;
+      st.readyGatePending = true;
+
+      await syncStudent();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function completeWeekAndStartNext() {
+      const st = appState.student.state;
+      stopTimer();
+      resetRecorderFull();
+
+      if (!st.archivedWeeks) st.archivedWeeks = {};
+      st.archivedWeeks[String(st.currentWeek)] = {
+        week: st.currentWeek,
+        completedAt: getTodayDateStr(),
+        topics: JSON.parse(JSON.stringify(st.topics || { prep: [], hw: [] })),
+        weakQuestions: JSON.parse(JSON.stringify(st.weakQuestions || {}))
+      };
+
+      const isRestartCycle = st.currentWeek >= 11;
+      st.currentWeek = isRestartCycle ? 1 : (st.currentWeek + 1);
+      st.weekSetupDone = false;
+      st.currentDay = 1;
+      st.selectedSession = 1;
+      st.prevStatus = 'done';
+      st.topics = { prep: [], hw: [] };
+      st.setsDone = {};
+      st.chunkStage = {};
+      st.weakQuestions = {};
+      st.activeSessionPlan = null;
+      st.pendingTransition = null;
+      st.readyGatePending = false;
+
+      initWizardDraftFromState(st);
+      await syncStudent();
+      showToast(isRestartCycle ? 'Chúc mừng hoàn thành 11 tuần! Bắt đầu chu kỳ mới.' : `Chuyển sang thiết lập Tuần ${st.currentWeek}!`);
+      render();
+    }
+
+    function restartWeekWizardManually() {
+      const st = appState.student.state;
+      stopTimer();
+      resetRecorderFull();
+      st.weekSetupDone = false;
+      st.pendingTransition = null;
+      st.readyGatePending = false;
+      initWizardDraftFromState(st);
+      render();
+    }
+
+    async function applyControlPanelChanges() {
+      const st = appState.student.state;
+      stopTimer();
+      resetRecorderFull();
+      st.pendingTransition = null;
+      st.activeSessionPlan = generateActiveSessionPlan(st);
+      st.readyGatePending = true;
+      appState.studentTab = 'today';
+      await syncStudent();
+      showToast('Đã cập nhật lịch học!');
+      render();
+    }
+
+    function copyWeeklyReport() {
+      const stu = appState.student;
+      const st = stu.state;
+      const info = getPartInfo(st.currentWeek);
+      const setsCount = Object.keys(st.setsDone || {}).filter(k => st.setsDone[k]).length;
+      const weakItems = getWeakItemsForWeek(st);
+      const weakStr = weakItems.length
+        ? weakItems.map(x => `${x.topicTitle} (${info.unit} ${x.qNum})`).join(', ')
+        : 'Không có';
+      const report = [
+        `BÁO CÁO LUYỆN NÓI IELTS — ${stu.name} (Lớp ${stu.classId})`,
+        `• Tuần hiện tại: Tuần ${st.currentWeek} (${info.label})`,
+        `• Tiến độ: ${setsCount}/12 phiên 30 phút đã xong`,
+        `• Tổng phút học 7 ngày qua: ${stu.weeklyMinutes || 0} phút`,
+        `• Câu còn vấp cần lưu ý: ${weakStr}`
+      ].join('\n');
+      copyTextToClipboard(report, 'Đã sao chép báo cáo tuần — bạn có thể dán gửi giáo viên!');
+    }
+
+    // =========================================================================
+    // 7. TEACHER ACTIONS
+    // =========================================================================
+    async function teacherCreateClass(e) {
+      e.preventDefault();
+      const id = document.getElementById('new-cls-id').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      const name = document.getElementById('new-cls-name').value.trim();
+      if (!id || !name) { showToast('Vui lòng nhập Mã lớp (chữ không dấu/số, VD: K3) và Tên lớp.'); return; }
+      if (appState.classes.some(c => c.id === id)) { showToast('Mã lớp đã tồn tại.'); return; }
+
+      await saveClassDoc({
+        id,
+        name,
+        whitelistEnabled: false,
+        whitelist: [],
+        weeklyTemplates: {}
+      });
+      appState.teacherClassId = id;
+      showToast(`Đã tạo lớp ${name}!`);
+      render();
+    }
+
+    async function teacherToggleWhitelist(classId) {
+      const cls = appState.classes.find(c => c.id === classId);
+      if (!cls) return;
+      cls.whitelistEnabled = !cls.whitelistEnabled;
+      await saveClassDoc(cls);
+      showToast(cls.whitelistEnabled ? `Đã BẬT giới hạn danh sách cho lớp ${cls.id}.` : `Đã TẮT giới hạn danh sách cho lớp ${cls.id}.`);
+      render();
+    }
+
+    async function teacherAddWhitelistSingle(classId) {
+      const cls = appState.classes.find(c => c.id === classId);
+      if (!cls) return;
+      const nameEl = document.getElementById(`wl-name-${classId}`);
+      const p3El = document.getElementById(`wl-p3-${classId}`);
+      const name = (nameEl && nameEl.value || '').trim();
+      const phone3 = (p3El && p3El.value || '').trim();
+      if (!name || !/^\d{3}$/.test(phone3)) {
+        showToast('Nhập đầy đủ Tên và đúng 3 số cuối SĐT (VD: 482).');
+        return;
+      }
+      if (!cls.whitelist) cls.whitelist = [];
+      cls.whitelist.push({ name, phone3 });
+      await saveClassDoc(cls);
+      showToast(`Đã thêm ${name} (${phone3}) vào danh sách lớp ${cls.id}.`);
+      render();
+    }
+
+    async function teacherBulkAddWhitelist(classId) {
+      const cls = appState.classes.find(c => c.id === classId);
+      if (!cls) return;
+      const ta = document.getElementById(`wl-bulk-${classId}`);
+      const raw = (ta && ta.value || '').trim();
+      if (!raw) { showToast('Vui lòng dán danh sách theo mẫu: Tên - 3 số SĐT.'); return; }
+
+      const lines = raw.split(/\r?\n/);
+      let added = 0;
+      if (!cls.whitelist) cls.whitelist = [];
+      lines.forEach(line => {
+        const m = line.match(/^(.+?)\s*[-–,;:]\s*(\d{3})\s*$/);
+        if (m) {
+          const n = m[1].trim();
+          const p = m[2].trim();
+          if (n && !cls.whitelist.some(w => slugifyName(w.name) === slugifyName(n) && w.phone3 === p)) {
+            cls.whitelist.push({ name: n, phone3: p });
+            added++;
+          }
+        }
+      });
+      if (!added) { showToast('Không đọc được dòng nào hợp lệ (VD: Minh Anh - 482).'); return; }
+      await saveClassDoc(cls);
+      showToast(`Đã thêm ${added} học viên vào danh sách lớp ${cls.id}.`);
+      render();
+    }
+
+    async function teacherRemoveWhitelist(classId, idx) {
+      const cls = appState.classes.find(c => c.id === classId);
+      if (!cls || !cls.whitelist) return;
+      cls.whitelist.splice(idx, 1);
+      await saveClassDoc(cls);
+      render();
+    }
+
+    function teacherConfirmDeleteClass(classId) {
+      const cls = appState.classes.find(c => c.id === classId);
+      if (!cls) return;
+      openModal(`
+        <h3 class="section-title" style="font-size:18px; margin-bottom:8px;">Xóa lớp ${esc(cls.name)}?</h3>
+        <p class="section-desc" style="margin-bottom:18px;">Lớp học sẽ bị xóa khỏi danh sách đăng nhập (dữ liệu hồ sơ học viên cũ vẫn được giữ nguyên trên cơ sở dữ liệu).</p>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closeModal()">Hủy</button>
+          <button type="button" class="btn btn-danger-ghost" onclick="closeModal(); deleteClassDoc('${esc(classId)}').then(()=>{ showToast('Đã xóa lớp.'); render(); });">Xác nhận xóa</button>
+        </div>
+      `);
+    }
+
+    function teacherConfirmDeleteStudent(studentId, studentName) {
+      openModal(`
+        <h3 class="section-title" style="font-size:18px; margin-bottom:8px;">Xóa hồ sơ ${esc(studentName)}?</h3>
+        <p class="section-desc" style="margin-bottom:18px;">Toàn bộ tiến độ và phút học đã lưu của học viên này sẽ bị xóa vĩnh viễn.</p>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn" onclick="closeModal()">Hủy</button>
+          <button type="button" class="btn btn-danger-ghost" onclick="closeModal(); deleteStudentDoc('${esc(studentId)}').then(()=>{ showToast('Đã xóa học viên.'); render(); });">Xác nhận xóa</button>
+        </div>
+      `);
+    }
+
+    function teacherGetTemplateWeekObj(cls, week) {
+      if (!cls.weeklyTemplates) cls.weeklyTemplates = {};
+      const wk = String(week);
+      if (!cls.weeklyTemplates[wk]) {
+        cls.weeklyTemplates[wk] = { prepTopics: [], hwTopics: [] };
+      }
+      return cls.weeklyTemplates[wk];
+    }
+
+    async function teacherSaveTemplateWeek() {
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId);
+      if (!cls) return;
+      const tpl = teacherGetTemplateWeekObj(cls, appState.teacherTemplateWeek);
+      tpl.prepTopics = (tpl.prepTopics || []).filter(t => (t.title || '').trim() !== '');
+      tpl.hwTopics = (tpl.hwTopics || []).filter(t => (t.title || '').trim() !== '');
+      await saveClassDoc(cls);
+      showToast(`Đã lưu đề mẫu Tuần ${appState.teacherTemplateWeek} cho lớp ${cls.id}!`);
+      render();
+    }
+
+    async function seedDemoClassesToFirebase() {
+      const seeds = buildSeedClasses();
+      for (const c of seeds) {
+        await saveClassDoc(c);
+      }
+      if (!appState.teacherClassId && appState.classes.length) {
+        appState.teacherClassId = appState.classes[0].id;
+      }
+      showToast('Đã khởi tạo 2 lớp mẫu (K1, K2) & đề mẫu lên Firebase!');
+      render();
+    }
+
+    async function teacherSaveTempFirebaseConfig() {
+      const raw = document.getElementById('fb-config-input').value.trim();
+      if (!raw) { showToast('Vui lòng dán JSON Firebase Config.'); return; }
+      try {
+        let cleaned = raw
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/^\s*\/\/.*$/gm, '')
+          .trim()
+          .replace(/^(const|let|var)\s+\w+\s*=\s*/, '')
+          .replace(/;\s*$/, '')
+          .replace(/,\s*([}\]])/g, '$1');
+        cleaned = cleaned.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+        const parsed = JSON.parse(cleaned);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast('Thiếu trường apiKey hoặc projectId.');
+          return;
+        }
+        localStorage.setItem(TEMP_FB_CONFIG_KEY, JSON.stringify(parsed));
+        showToast('Đã lưu cấu hình tạm — đang tải lại kết nối...');
+        setTimeout(() => location.reload(), 600);
+      } catch (err) {
+        showToast('Cấu hình không đúng định dạng JSON/JS Object.');
+      }
+    }
+
+    function teacherResetTempFirebaseConfig() {
+      localStorage.removeItem(TEMP_FB_CONFIG_KEY);
+      showToast('Đã xóa cấu hình thử nghiệm.');
+      setTimeout(() => location.reload(), 500);
+    }
+
+    function teacherExportCsv() {
+      const today = getTodayDateStr();
+      const rows = getFilteredTeacherStudents();
+      const header = ['Lop', 'HoTen', '3SoCuoiSDT', 'Tuan', 'Ngay', 'PhienDaXong', 'PhutHomNay', 'Phut7Ngay', 'CauConVap', 'TrangThai'];
+      const csvLines = [header.join(',')];
+      rows.forEach(s => {
+        const stStatus = getActivityStatus(s, today).label;
+        const minsToday = s.lastStudyDate === today ? (s.todayMinutes || 0) : 0;
+        const line = [
+          s.classId,
+          `"${String(s.name || '').replace(/"/g, '""')}"`,
+          `"${s.phone3 || ''}"`,
+          s.currentWeek || 1,
+          s.currentDay || 1,
+          `${s.setsDoneCount || 0}/12`,
+          minsToday,
+          s.weeklyMinutes || 0,
+          s.weakCount || 0,
+          `"${stStatus}"`
+        ];
+        csvLines.push(line.join(','));
+      });
+      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bao_cao_speaking_${today}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất tệp CSV!');
+    }
+
+    function openStudentDetailModal(studentId) {
+      const s = appState.studentsMap[studentId];
+      if (!s) return;
+      const st = s.state || createEmptyStudentState(1);
+      const info = getPartInfo(st.currentWeek || 1);
+      const weakItems = getWeakItemsForWeek(st);
+      const logs = (st.completedTopicsLog || []).slice(0, 8);
+      const recs = Object.values(st.recordingsMeta || {})
+        .filter(Boolean)
+        .sort((a, b) => (b.recordedAt || '').localeCompare(a.recordedAt || ''));
+
+      openModal(`
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:14px;">
+          <div>
+            <h3 class="section-title" style="font-size:18px;">${esc(s.name)} <span class="pill pill-slate" style="margin-left:6px;">${esc(s.classId)} · ***${esc(s.phone3)}</span></h3>
+            <p class="section-desc">Tuần ${st.currentWeek || 1} (${info.label}) · Ngày ${st.currentDay || 1} · ${s.setsDoneCount || 0}/12 phiên đã xong</p>
+          </div>
+          <button type="button" class="btn-icon" onclick="closeModal()">&times;</button>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <strong style="font-size:14px; display:block; margin-bottom:8px;">Bản ghi âm trả lời (${recs.length}):</strong>
+          ${recs.length ? recs.map(r => `
+            <div style="padding:12px; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md); margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <strong style="font-size:13.5px;">${esc(r.label)}</strong>
+                  <div class="section-desc tabular" style="font-size:12.5px;">
+                    Ghi lúc: <strong>${esc(formatDateTimeVN(r.recordedAt))}</strong> · Thời lượng: <strong>${formatClock(r.durationSec || 0)}</strong>${r.sizeBytes ? ` · ${formatBytes(r.sizeBytes)}` : ''}
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="teacherLoadAndPlayRecording('${esc(r.recId)}', '${esc(r.mime || 'audio/mp3')}')">Nghe ghi âm</button>
+                  <button type="button" class="btn btn-sm btn-danger-ghost" onclick="teacherDeleteRecordingFromModal('${esc(r.recId)}', '${esc(s.id)}', '${esc(r.slotKey)}')">Xóa file</button>
+                </div>
+              </div>
+              <div id="t-rec-player-${esc(r.recId)}"></div>
+            </div>
+          `).join('') : `<p class="section-desc">Học viên chưa có bản ghi âm nào.</p>`}
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13.5px; display:block; margin-bottom:6px;">Câu còn vấp trong Tuần ${st.currentWeek || 1} (${weakItems.length}):</strong>
+          ${weakItems.length ? `
+            <div class="weak-chip-list">
+              ${weakItems.map(x => `<span class="pill pill-amber">${esc(x.topicTitle)} · ${info.unit} ${x.qNum}</span>`).join('')}
+            </div>
+          ` : `<p class="section-desc">Chưa đánh dấu câu nào.</p>`}
+        </div>
+
+        <div>
+          <strong style="font-size:13.5px; display:block; margin-bottom:6px;">Lịch sử phiên học gần đây:</strong>
+          ${logs.length ? logs.map(l => `
+            <div class="group-row">
+              <div>
+                <strong>${esc(l.label)}</strong> · <span class="tabular">${l.mins} phút</span>
+                <div class="section-desc">${esc(l.date)} ${l.summary ? '· ' + esc(l.summary) : ''}</div>
+              </div>
+            </div>
+          `).join('') : `<p class="section-desc">Chưa có phiên học nào hoàn thành.</p>`}
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-primary" onclick="closeModal()">Đóng</button>
+        </div>
+      `);
+    }
+
+    function getActivityStatus(s, today) {
+      if (!s.lastStudyDate) return { label: 'Chưa bắt đầu', badge: 'pill-slate' };
+      const minsToday = s.lastStudyDate === today ? (s.todayMinutes || 0) : 0;
+      if (minsToday > 0) return { label: 'Đã học hôm nay', badge: 'pill-teal' };
+      const diff = daysBetween(s.lastStudyDate, today);
+      if (diff >= 2) return { label: `Nghỉ ${diff} ngày`, badge: 'pill-danger' };
+      return { label: 'Chưa học hôm nay', badge: 'pill-amber' };
+    }
+
+    function getFilteredTeacherStudents() {
+      const q = slugifyName(appState.teacherSearch || '');
+      const cid = appState.teacherClassId;
+      return Object.values(appState.studentsMap || {}).filter(s => {
+        if (cid && cid !== 'ALL' && s.classId !== cid) return false;
+        if (q) {
+          const hay = slugifyName(`${s.name} ${s.phone3} ${s.classId}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+    }
+
+    // =========================================================================
+    // 8. UI RENDERERS
+    // =========================================================================
+    function renderConnectionPill() {
+      if (fb.connected) {
+        return `<span class="pill pill-teal"><span class="pill-dot"></span>Đã kết nối Firebase: ${esc(fb.projectId)}</span>`;
+      }
+      return `<span class="pill pill-amber"><span class="pill-dot"></span>Chế độ cục bộ (Demo)</span>`;
+    }
+
+    // A. LOGIN VIEW
+    function renderLoginView() {
+      const isStu = appState.loginTab === 'student';
+      const lf = appState.loginForm || { classId: '', name: '', phone3: '' };
+      return `
+        <div class="login-shell">
+          <div class="login-card">
+            <div style="text-align:center; margin-bottom:20px;">
+              <div style="margin-bottom:10px;">${renderConnectionPill()}</div>
+              <h1 style="margin:0 0 4px; font-size:21px; font-weight:700; letter-spacing:-0.02em;">Lộ Trình Luyện Nói IELTS</h1>
+              <p class="section-desc">Band 4.0 → 5.5 · Luyện tập giãn cách mỗi ngày</p>
+            </div>
+
+            <div class="segment-control" style="margin-bottom:20px;">
+              <button type="button" class="segment-btn ${isStu ? 'active' : ''}" onclick="appState.loginTab='student'; appState.loginError=''; render();">Học viên</button>
+              <button type="button" class="segment-btn ${!isStu ? 'active' : ''}" onclick="appState.loginTab='teacher'; appState.loginError=''; render();">Giáo viên</button>
+            </div>
+
+            ${appState.loginError ? `<div class="error-msg">${esc(appState.loginError)}</div>` : ''}
+
+            ${isStu ? `
+              <form onsubmit="handleStudentLogin(event)">
+                <div class="field-group">
+                  <label class="field-label" for="login-class">Lớp học</label>
+                  <select id="login-class" class="select" onchange="appState.loginForm.classId=this.value">
+                    ${appState.classes.length
+                      ? appState.classes.map(c => `<option value="${esc(c.id)}" ${lf.classId === c.id ? 'selected' : ''}>${esc(c.name)}${c.whitelistEnabled ? ' (Theo danh sách)' : ''}</option>`).join('')
+                      : `<option value="">Chưa có lớp học nào trên hệ thống</option>`}
+                  </select>
+                </div>
+                ${!appState.classes.length ? `
+                  <div class="banner banner-amber" style="margin-bottom:14px;">
+                    <div>Giáo viên chưa tạo lớp trên hệ thống — vui lòng báo giáo viên vào mục <strong>Giáo viên</strong> để tạo lớp.</div>
+                  </div>
+                ` : ''}
+                <div class="field-group">
+                  <label class="field-label" for="login-name">Họ và tên</label>
+                  <input id="login-name" type="text" class="input" value="${esc(lf.name)}" placeholder="VD: Minh Anh" autocomplete="name" oninput="appState.loginForm.name=this.value" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="login-phone3">3 số cuối SĐT</label>
+                  <input id="login-phone3" type="text" inputmode="numeric" maxlength="3" class="input tabular" value="${esc(lf.phone3)}" placeholder="VD: 482" oninput="appState.loginForm.phone3=this.value" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" ${!appState.classes.length ? 'disabled' : ''}>Tiếp tục →</button>
+                <p class="section-desc" style="margin-top:14px; font-size:12px; text-align:center;">
+                  Nhập đúng Tên và 3 số cuối SĐT khi đổi điện thoại để tự động đồng bộ tiến độ.
+                </p>
+              </form>
+            ` : `
+              <form onsubmit="handleTeacherLogin(event)">
+                <div class="field-group">
+                  <label class="field-label" for="teacher-pass">Mật mã giáo viên</label>
+                  <input id="teacher-pass" type="password" inputmode="numeric" class="input" placeholder="Nhập mật mã giáo viên" />
+                </div>
+                <button type="submit" class="btn btn-dark btn-full">Vào bảng quản lý</button>
+              </form>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // B. STUDENT GUIDED STEP-BY-STEP WIZARD (HIDES ALL 4 TABS)
+    function renderStudentWizardShell() {
+      const stu = appState.student;
+      const d = appState.wizardDraft || (initWizardDraftFromState(stu.state), appState.wizardDraft);
+      const step = appState.wizardStep;
+      const info = getPartInfo(d.currentWeek);
+      const pct = step >= 1 && step <= 4 ? Math.round((step / 4) * 100) : 0;
+      const cls = appState.classes.find(c => c.id === stu.classId);
+      const hasSample = !!(cls && cls.weeklyTemplates && cls.weeklyTemplates[String(d.currentWeek)] &&
+        ((cls.weeklyTemplates[String(d.currentWeek)].prepTopics || []).length || (cls.weeklyTemplates[String(d.currentWeek)].hwTopics || []).length));
+
+      let cardHtml = '';
+
+      if (step === 0) {
+        cardHtml = `
+          <div style="margin-bottom:14px;">
+            <span class="pill pill-teal">Hướng dẫn sử dụng</span>
+          </div>
+          <h2 class="wizard-question" style="margin-bottom:14px;">Chào ${esc(stu.name)}, đôi lời trước khi bắt đầu</h2>
+          <div class="banner banner-teal" style="margin-bottom:22px; padding:16px 18px; font-size:14.5px; line-height:1.68; color:var(--text-primary); background:var(--teal-soft);">
+            <div>Website này được thiết kế ra để giúp bạn theo dõi tiến độ học tập và luyện speaking. Cách bố trí các câu hỏi cho từng buổi học đều được dựa trên những nguyên tắc sư phạm như repetition,.... Bạn có thể xem thêm sau khi đã vào giao diện chính ở mục hướng dẫn.</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg btn-full" onclick="wizardNext()">Đã hiểu, bắt đầu thiết lập →</button>
+        `;
+      } else if (step === 1) {
+        cardHtml = `
+          <h2 class="wizard-question">Bạn đang học ở Tuần mấy?</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Chọn đúng tuần học để hệ thống tự chia nhịp ôn phù hợp với từng phần thi.</p>
+
+          <div class="week-group-label">Tuần 1–3 · Speaking Part 1</div>
+          <div class="week-grid">
+            ${[1, 2, 3].map(w => `<button type="button" class="pill-btn ${d.currentWeek === w ? 'active' : ''}" onclick="appState.wizardDraft.currentWeek=${w}; render();">Tuần ${w}</button>`).join('')}
+          </div>
+
+          <div class="week-group-label">Tuần 4–6 · Speaking Part 3</div>
+          <div class="week-grid">
+            ${[4, 5, 6].map(w => `<button type="button" class="pill-btn ${d.currentWeek === w ? 'active' : ''}" onclick="appState.wizardDraft.currentWeek=${w}; render();">Tuần ${w}</button>`).join('')}
+          </div>
+
+          <div class="week-group-label">Tuần 7–11 · Speaking Part 2 (Cue Card)</div>
+          <div class="week-grid">
+            ${[7, 8, 9, 10, 11].map(w => `<button type="button" class="pill-btn ${d.currentWeek === w ? 'active' : ''}" onclick="appState.wizardDraft.currentWeek=${w}; render();">Tuần ${w}</button>`).join('')}
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn" onclick="wizardBack()">← Xem lại lời mở đầu</button>
+            <button type="button" class="btn btn-primary" onclick="wizardNext()">Tiếp tục →</button>
+          </div>
+        `;
+      } else if (step === 2) {
+        cardHtml = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <span class="pill pill-teal">Tuần ${d.currentWeek} · ${info.label}</span>
+            ${hasSample ? `<button type="button" class="text-link" onclick="wizardLoadTeacherSample()">Điền nhanh đề mẫu lớp</button>` : ''}
+          </div>
+          <h2 class="wizard-question">Nhập chủ đề bài tập trên lớp</h2>
+          <p class="section-desc" style="margin-bottom:14px;">
+            Nếu đã làm trước một phần, chỉ cần nhập <strong>Số câu hỏi còn lại</strong> và <strong>Từ câu hỏi số</strong> (VD: có 15 câu, đã làm 5 câu đầu, còn 6 câu tiếp theo → nhập Số câu hỏi: <strong>6</strong>, Từ câu hỏi số: <strong>6</strong>).
+          </p>
+
+          <div class="topic-3col-header">
+            <div>Tên chủ đề</div>
+            <div>Số câu hỏi</div>
+            <div>Từ câu hỏi số</div>
+            <div></div>
+          </div>
+          ${d.prep.map((t, i) => `
+            <div class="topic-3col-row">
+              <input type="text" class="input" value="${esc(t.title)}" placeholder="VD: Hometown" oninput="appState.wizardDraft.prep[${i}].title=this.value" />
+              <input type="number" min="1" max="25" class="input tabular" value="${t.count}" oninput="appState.wizardDraft.prep[${i}].count=clampNum(this.value,1,25)" />
+              <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" oninput="appState.wizardDraft.prep[${i}].startNum=clampNum(this.value,1,50)" />
+              <button type="button" class="btn-icon" onclick="appState.wizardDraft.prep.splice(${i},1); if(!appState.wizardDraft.prep.length) appState.wizardDraft.prep.push({id:genId('p'),title:'',count:5,startNum:1}); render();">&times;</button>
+            </div>
+          `).join('')}
+
+          <button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="appState.wizardDraft.prep.push({id:genId('p'),title:'',count:5,startNum:1}); render();">+ Thêm chủ đề</button>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn" onclick="wizardBack()">← Quay lại</button>
+            <button type="button" class="btn btn-primary" onclick="wizardNext()">Tiếp tục →</button>
+          </div>
+        `;
+      } else if (step === 3) {
+        cardHtml = `
+          <h2 class="wizard-question">Có thêm Bài tập về nhà (chủ đề mới) không?</h2>
+          <p class="section-desc" style="margin-bottom:14px;">
+            Hệ thống sẽ tách riêng chủ đề bài về nhà sang khung giờ riêng để không bị trộn ý. Nếu tuần này không có, bạn có thể bấm <strong>Tiếp tục</strong> để bỏ qua.
+          </p>
+
+          ${d.hw.length ? `
+            <div class="topic-3col-header">
+              <div>Tên chủ đề</div>
+              <div>Số câu hỏi</div>
+              <div>Từ câu hỏi số</div>
+              <div></div>
+            </div>
+            ${d.hw.map((t, i) => `
+              <div class="topic-3col-row">
+                <input type="text" class="input" value="${esc(t.title)}" placeholder="VD: Hobbies" oninput="appState.wizardDraft.hw[${i}].title=this.value" />
+                <input type="number" min="1" max="25" class="input tabular" value="${t.count}" oninput="appState.wizardDraft.hw[${i}].count=clampNum(this.value,1,25)" />
+                <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" oninput="appState.wizardDraft.hw[${i}].startNum=clampNum(this.value,1,50)" />
+                <button type="button" class="btn-icon" onclick="appState.wizardDraft.hw.splice(${i},1); render();">&times;</button>
+              </div>
+            `).join('')}
+          ` : `<div class="group-row" style="margin-bottom:12px;"><span class="section-desc">Chưa thêm chủ đề bài về nhà nào.</span></div>`}
+
+          <button type="button" class="btn btn-sm" onclick="appState.wizardDraft.hw.push({id:genId('h'),title:'',count:4,startNum:1}); render();">+ Thêm chủ đề bài về nhà</button>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn" onclick="wizardBack()">← Quay lại</button>
+            <button type="button" class="btn btn-primary" onclick="wizardNext()">Tiếp tục →</button>
+          </div>
+        `;
+      } else if (step === 4) {
+        cardHtml = `
+          <h2 class="wizard-question">Cài đặt buổi học đầu tiên của bạn</h2>
+          <p class="section-desc" style="margin-bottom:16px;">Chọn ngày, buổi và quỹ thời gian cho phiên sắp tới.</p>
+
+          <div class="field-group">
+            <label class="field-label">Hôm nay là Ngày thứ mấy trong tuần học?</label>
+            <div class="day-grid">
+              ${[1, 2, 3, 4, 5, 6].map(day => `<button type="button" class="pill-btn ${d.currentDay === day ? 'active' : ''}" onclick="appState.wizardDraft.currentDay=${day}; render();">Ngày ${day}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Bạn chuẩn bị luyện phiên nào?</label>
+            <div class="option-grid">
+              <button type="button" class="option-card ${d.selectedSession === 1 ? 'active' : ''}" onclick="appState.wizardDraft.selectedSession=1; render();">
+                <span class="option-card-title">Set 1 (Sáng)</span>
+                <span class="option-card-sub">Ôn sau ngủ · Khởi động giãn cách</span>
+              </button>
+              <button type="button" class="option-card ${d.selectedSession === 2 ? 'active' : ''}" onclick="appState.wizardDraft.selectedSession=2; render();">
+                <span class="option-card-title">Set 2 (Tối)</span>
+                <span class="option-card-sub">Nạp cụm mới · Bài về nhà</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Quỹ thời gian cho phiên này</label>
+            <div class="option-grid">
+              <button type="button" class="option-card ${d.timeBudget === 30 ? 'active' : ''}" onclick="appState.wizardDraft.timeBudget=30; render();">
+                <span class="option-card-title">30 phút (Chuẩn)</span>
+                <span class="option-card-sub">Đầy đủ các chặng theo lộ trình</span>
+              </button>
+              <button type="button" class="option-card ${d.timeBudget === 15 ? 'active' : ''}" onclick="appState.wizardDraft.timeBudget=15; render();">
+                <span class="option-card-title">15 phút (Bận rộn)</span>
+                <span class="option-card-sub">Rút gọn, giữ chặng cốt lõi nhất</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn" onclick="wizardBack()">← Quay lại</button>
+            <button type="button" class="btn btn-primary" onclick="wizardNext()">Tiếp tục →</button>
+          </div>
+        `;
+      } else {
+        // Step 5: CLEAN READY GATE
+        const mins = d.timeBudget || 30;
+        cardHtml = `
+          <div class="ready-gate">
+            <h2 class="ready-question">Bạn đã sẵn sàng để bắt đầu ${mins} phút đầu tiên cho ngày hôm nay chưa?</h2>
+            <button type="button" class="btn btn-primary btn-lg" style="min-width:220px;" onclick="beginSessionFromReadyGate()">Bắt đầu ngay</button>
+            <div style="margin-top:16px;">
+              <button type="button" class="text-link" onclick="wizardBack()">← Quay lại điều chỉnh</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <header class="app-header">
+          <div class="header-inner narrow wizard-bar">
+            <div class="header-top">
+              <div class="header-brand">
+                <h1 class="app-title">Lộ Trình Luyện Nói IELTS</h1>
+                <span class="pill pill-slate">${esc(stu.name)} · ${esc(stu.classId)}</span>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="handleLogout()">Đăng xuất</button>
+            </div>
+          </div>
+        </header>
+        <main class="main-container wizard-wrap">
+          ${step >= 1 && step <= 4 ? `
+            <div class="wizard-progress-wrap">
+              <div class="wizard-progress-meta tabular">
+                <span>Thiết lập lộ trình tuần</span>
+                <span>Bước ${step} / 4</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            </div>
+          ` : ''}
+          <section class="card">${cardHtml}</section>
+        </main>
+      `;
+    }
+
+    // C. CLEAN READY GATE FOR SUBSEQUENT SESSIONS (AFTER WEEK SETUP IS DONE)
+    function renderCleanReadyGateShell() {
+      const stu = appState.student;
+      const st = stu.state;
+      const mins = st.timeBudget || 30;
+      const isFirst = st.selectedSession === 1;
+      const promptText = isFirst
+        ? `Bạn đã sẵn sàng để bắt đầu ${mins} phút đầu tiên cho ngày hôm nay chưa?`
+        : `Bạn đã sẵn sàng để bắt đầu ${mins} phút tiếp theo (Set 2 · Tối) cho ngày hôm nay chưa?`;
+
+      return `
+        <header class="app-header">
+          <div class="header-inner narrow wizard-bar">
+            <div class="header-top">
+              <div class="header-brand">
+                <h1 class="app-title">Lộ Trình Luyện Nói IELTS</h1>
+                <span class="pill pill-slate">${esc(stu.name)} · ${esc(stu.classId)}</span>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="handleLogout()">Đăng xuất</button>
+            </div>
+          </div>
+        </header>
+        <main class="main-container wizard-wrap">
+          <section class="card">
+            <div class="ready-gate">
+              <h2 class="ready-question">${promptText}</h2>
+              <button type="button" class="btn btn-primary btn-lg" style="min-width:220px;" onclick="beginSessionFromReadyGate()">Bắt đầu ngay</button>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    // D. STUDENT FULL 4-TAB SHELL
+    function renderStudentShell() {
+      const stu = appState.student;
+      const st = stu.state;
+      const tab = appState.studentTab;
+      const info = getPartInfo(st.currentWeek || 1);
+
+      let bodyHtml = '';
+      if (tab === 'today') bodyHtml = renderStudentTodayTab();
+      else if (tab === 'control') bodyHtml = renderStudentControlTab();
+      else if (tab === 'progress') bodyHtml = renderStudentProgressTab();
+      else bodyHtml = renderStudentGuideTab();
+
+      return `
+        <header class="app-header">
+          <div class="header-inner narrow">
+            <div class="header-top">
+              <div class="header-brand">
+                <h1 class="app-title">Lộ Trình Luyện Nói IELTS</h1>
+                <span class="pill pill-teal">Tuần ${st.currentWeek} · ${info.label}</span>
+              </div>
+              <div class="header-actions">
+                <span class="pill pill-slate">${esc(stu.name)} (${esc(stu.classId)})</span>
+                <button type="button" class="btn btn-sm" onclick="handleLogout()">Thoát</button>
+              </div>
+            </div>
+            <nav class="nav-tabs" aria-label="Điều hướng học viên">
+              <button type="button" class="nav-tab ${tab === 'today' ? 'active' : ''}" onclick="appState.studentTab='today'; render();">Phiên học hôm nay</button>
+              <button type="button" class="nav-tab ${tab === 'control' ? 'active' : ''}" onclick="appState.studentTab='control'; render();">Điều chỉnh lịch học</button>
+              <button type="button" class="nav-tab ${tab === 'progress' ? 'active' : ''}" onclick="appState.studentTab='progress'; render();">Tiến độ &amp; Đề tuần</button>
+              <button type="button" class="nav-tab ${tab === 'guide' ? 'active' : ''}" onclick="appState.studentTab='guide'; render();">Hướng dẫn</button>
+            </nav>
+          </div>
+        </header>
+        <main class="main-container narrow">
+          ${bodyHtml}
+        </main>
+      `;
+    }
+
+    function renderStudentTodayTab() {
+      const st = appState.student.state;
+
+      // Nếu vừa xác nhận hoàn thành phiên học → hiện thẻ chuyển sang đợt tiếp theo
+      if (st.pendingTransition) {
+        const tr = st.pendingTransition;
+        return `
+          <section class="card transition-card">
+            <div class="transition-check">✓</div>
+            <h2 class="section-title" style="font-size:20px; margin-bottom:6px;">Đã lưu tiến độ phiên học!</h2>
+            <p class="section-desc">Hoàn thành <strong>${esc(tr.completedLabel)}</strong> · Ghi nhận <strong>${tr.minsLogged} phút</strong> luyện nói.</p>
+
+            <div class="transition-next-box">
+              <div class="transition-next-kicker">${tr.isEndOfWeek ? 'Hoàn thành trọn tuần học' : 'Chuyển sang đợt học tiếp theo'}</div>
+              <p class="transition-next-title">${tr.isEndOfWeek ? `Chuyển sang thiết lập Tuần ${tr.nextWeek}` : `Chuyển sang đợt học tiếp theo: ${esc(tr.nextLabel)}`}</p>
+              <p class="transition-next-note">
+                ${tr.isEndOfWeek
+                  ? 'Bạn đã hoàn thành đầy đủ lộ trình 6 ngày của tuần này. Khi sẵn sàng cho tuần mới, bấm nút bên dưới để thiết lập chủ đề mới.'
+                  : 'Hãy nghỉ ngơi hợp lý (tối ưu là tách 6–10 tiếng hoặc qua giấc ngủ) rồi bấm nút bên dưới khi bạn bắt đầu đợt học tiếp theo.'}
+              </p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button type="button" class="btn btn-primary btn-lg btn-full" onclick="proceedToNextSession()">
+                ${tr.isEndOfWeek ? `Bắt đầu thiết lập Tuần ${tr.nextWeek} →` : `Chuyển sang ${esc(tr.nextLabel)} →`}
+              </button>
+              <button type="button" class="btn btn-sm" onclick="appState.studentTab='progress'; render();">Xem tiến độ &amp; Sao chép báo cáo tuần</button>
+            </div>
+          </section>
+        `;
+      }
+
+      if (!st.activeSessionPlan) st.activeSessionPlan = generateActiveSessionPlan(st);
+      const plan = st.activeSessionPlan;
+      const setObj = plan.sets[plan.activeSet];
+
+      if (!setObj || !setObj.blocks || !setObj.blocks.length) {
+        return `
+          <section class="card" style="text-align:center; padding:32px 22px;">
+            <h2 class="section-title" style="font-size:17.5px; margin-bottom:6px;">Chưa có chủ đề nào cho tuần ${st.currentWeek}</h2>
+            <p class="section-desc" style="margin-bottom:18px;">Hãy thêm ít nhất 1 chủ đề bài tập để hệ thống tự động chia lịch luyện tập cho bạn.</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="restartWeekWizardManually()">Thiết lập đề tuần này</button>
+              <button type="button" class="btn" onclick="appState.studentTab='progress'; render();">Chỉnh ở Tiến độ &amp; Đề tuần</button>
+            </div>
+          </section>
+        `;
+      }
+
+      initTimerForSet(plan, false);
+      syncRecStateWithPlan(plan);
+
+      const info = getPartInfo(plan.week);
+      const totalBlocks = setObj.blocks.length;
+      const doneBlocks = setObj.blocks.filter(b => b.done).length;
+      const pct = totalBlocks ? Math.round((doneBlocks / totalBlocks) * 100) : 0;
+      const timerBtnLabel = timer.running ? 'Tạm dừng' : (timer.elapsedSec > 0 ? 'Tiếp tục' : 'Bắt đầu');
+      const slotKey = getCurrentRecSlotKey(plan);
+      const savedRec = st.recordingsMeta && st.recordingsMeta[slotKey];
+
+      let html = `
+        <div class="timer-hero">
+          <div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="pill pill-teal">${esc(setObj.label)}</span>
+              <span class="pill pill-slate">Ngày ${plan.day} · Tuần ${plan.week}</span>
+            </div>
+            <div id="live-timer-digits" class="timer-digits tabular">${formatClock(timer.remSec)}</div>
+            <div id="live-timer-elapsed" class="timer-meta tabular">Đã luyện: ${Math.floor(timer.elapsedSec / 60)} phút · Mục tiêu: ${Math.round(timer.totalSec / 60)} phút</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="toggleTimer()">${timerBtnLabel}</button>
+            <button type="button" class="btn btn-sm" onclick="addOneMinute()">+1 phút</button>
+            <button type="button" class="btn btn-sm" onclick="resetTimer()">Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="card card-tight" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:6px;">
+            <span>Danh sách câu hỏi cần luyện phiên này</span>
+            <span class="tabular" style="color:var(--teal);">${doneBlocks}/${totalBlocks} chặng (${pct}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        </div>
+      `;
+
+      setObj.blocks.forEach((b, idx) => {
+        const isOpenWeak = !!appState.openWeakBlocks[b.id];
+        const weakCountInBlock = (b.items || []).filter(it => st.weakQuestions && st.weakQuestions[`${plan.week}::${it.section}::${it.topicId}::${it.qNum}`]).length;
+
+        html += `
+          <article class="exercise-card ${b.done ? 'is-done' : ''}">
+            <div class="exercise-top">
+              <button type="button" class="check-box-btn ${b.done ? 'checked' : ''}" onclick="toggleBlockDone(${idx})" aria-label="Đánh dấu xong chặng">${b.done ? '✓' : ''}</button>
+              <div class="exercise-body">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="pill ${b.tagStyle || 'pill-teal'}">${esc(b.tag)}</span>
+                    <span class="pill pill-slate tabular">~${b.mins} phút</span>
+                    ${weakCountInBlock ? `<span class="pill pill-amber">${weakCountInBlock} câu vấp</span>` : ''}
+                  </div>
+                  ${b.items && b.items.length ? `
+                    <button type="button" class="text-link" style="font-size:12.5px;" onclick="toggleWeakDrawer('${esc(b.id)}')">
+                      ${isOpenWeak ? 'Ẩn đánh dấu câu vấp' : 'Đánh dấu câu vấp'}
+                    </button>
+                  ` : ''}
+                </div>
+                <div class="exercise-title">${esc(b.title)}</div>
+                <p class="section-desc">${esc(b.note)}</p>
+
+                ${isOpenWeak && b.items && b.items.length ? `
+                  <div class="weak-drawer">
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Chạm vào câu còn ngập ngừng để hệ thống gom ôn kỹ vào cuối tuần:</div>
+                    <div class="weak-chip-list">
+                      ${b.items.map(it => {
+                        const wKey = `${plan.week}::${it.section}::${it.topicId}::${it.qNum}`;
+                        const isWeak = !!(st.weakQuestions && st.weakQuestions[wKey]);
+                        return `<button type="button" class="q-chip ${isWeak ? 'is-weak' : ''}" onclick="toggleWeakQuestion(${plan.week}, '${esc(it.section)}', '${esc(it.topicId)}', ${it.qNum})">${esc(it.topicTitle)} · ${info.unit} ${it.qNum}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      // KHUNG GHI ÂM BẮT BUỘC CHO PHIÊN HỌC (PAUSE/RESUME + XÓA ĐOẠN GẦN NHẤT + GHÉP 1 FILE MP3)
+      const isRecBusy = recState.status === 'encoding' || recState.status === 'uploading';
+      const isRecActive = recState.status === 'recording';
+      const isRecPaused = recState.status === 'paused';
+      const isRecReady = recState.status === 'ready' && !!savedRec;
+      const lastSeg = recState.segments.length ? recState.segments[recState.segments.length - 1] : null;
+
+      let recCardHtml = `
+        <section id="session-recorder-card" class="recorder-card ${isRecActive ? 'is-recording' : (isRecReady ? 'is-ready' : '')}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:15.5px;">Ghi âm trả lời phiên học</strong>
+              ${isRecReady
+                ? `<span class="pill pill-teal">✓ Đã lưu bản ghi âm</span>`
+                : `<span class="pill pill-amber">Bắt buộc trước khi nộp</span>`}
+            </div>
+            <span class="section-desc tabular" style="font-size:12px;">Tối đa 20:00</span>
+          </div>
+      `;
+
+      if (isRecReady) {
+        recCardHtml += `
+          <p class="section-desc" style="margin-bottom:10px; color:var(--text-secondary);">
+            Đã lưu bản ghi cho <strong>${esc(savedRec.label)}</strong> · Thời lượng: <strong class="tabular">${formatClock(savedRec.durationSec || 0)}</strong> · Lúc: <strong class="tabular">${esc(formatDateTimeVN(savedRec.recordedAt))}</strong>
+          </p>
+          ${recState.localPreviewUrl ? `
+            <div class="audio-player-wrap" style="margin-bottom:12px;">
+              <audio controls src="${recState.localPreviewUrl}"></audio>
+            </div>
+          ` : `
+            <div style="margin-bottom:12px;">
+              <button id="btn-load-self-audio" type="button" class="btn btn-sm" onclick="loadStudentSelfPreviewAudio('${esc(savedRec.recId)}', '${esc(savedRec.mime || 'audio/mp3')}')">Nghe lại bản đã lưu</button>
+            </div>
+          `}
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="recStartFreshReRecord()">Ghi lại bản mới (ghi đè)</button>
+          </div>
+        `;
+      } else if (isRecBusy) {
+        recCardHtml += `
+          <div style="padding:12px 0;">
+            <div id="rec-progress-text" style="font-size:14px; font-weight:600; color:var(--teal); margin-bottom:8px;">${esc(recState.statusNote)} ${recState.progressPct}%</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${recState.progressPct}%;"></div></div>
+          </div>
+        `;
+      } else {
+        recCardHtml += `
+          <p class="section-desc" style="margin-bottom:12px;">
+            Sau khi luyện xong, bấm ghi âm để trả lời các câu hỏi. Bạn có thể <strong>Tạm dừng</strong> giữa các câu, bấm <strong>Xóa đoạn vừa ghi</strong> nếu câu cuối chưa ưng, rồi bấm <strong>Xong &amp; Lưu bản ghi</strong> để tự động ghép thành 1 file duy nhất.
+          </p>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                ${isRecActive ? '<span class="rec-dot"></span>' : ''}
+                <span id="rec-live-clock" class="rec-timer-big tabular">${formatClock(recState.totalSec)}</span>
+              </div>
+              <div id="rec-live-seg-info" class="section-desc tabular" style="font-size:12.5px; margin-top:2px;">
+                ${isRecActive
+                  ? `Đang ghi Đoạn ${recState.segments.length} (${formatClock(lastSeg ? lastSeg.durationSec : 0)}) · Tối đa 20:00`
+                  : (recState.segments.length
+                    ? `Đã tạm dừng · ${recState.segments.length} đoạn sẽ được ghép liền thành 1 file`
+                    : 'Chưa bắt đầu ghi âm')}
+              </div>
+            </div>
+          </div>
+
+          ${recState.segments.length ? `
+            <div class="rec-segments-bar">
+              ${recState.segments.map((sg, sIdx) => `
+                <span class="rec-seg-chip ${sIdx === recState.segments.length - 1 ? 'latest' : ''} tabular">
+                  Đoạn ${sIdx + 1}: ${formatClock(sg.durationSec)}
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            ${isRecActive ? `
+              <button type="button" class="btn btn-dark btn-sm" onclick="recPause()">Tạm dừng</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="recFinishAndSave()">Xong &amp; Lưu bản ghi</button>
+            ` : `
+              <button type="button" class="btn btn-primary btn-sm" onclick="recStartOrResume()">
+                ${recState.segments.length ? 'Tiếp tục ghi nối tiếp' : 'Bắt đầu ghi âm'}
+              </button>
+              ${recState.segments.length ? `
+                <button type="button" class="btn btn-sm btn-danger-ghost" onclick="recUndoLastSegment()">
+                  Xóa đoạn vừa ghi (Đoạn ${recState.segments.length})
+                </button>
+                <button type="button" class="btn btn-dark btn-sm" onclick="recFinishAndSave()">Xong &amp; Lưu bản ghi</button>
+              ` : ''}
+            `}
+          </div>
+          ${savedRec ? `
+            <div style="margin-top:10px;">
+              <button type="button" class="text-link" style="font-size:12.5px;" onclick="recState.status='ready'; cleanupRecorderHardware(); recState.segments=[]; render();">← Hủy ghi lại, giữ bản đã lưu trước đó</button>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      recCardHtml += `</section>`;
+      html += recCardHtml;
+
+      html += `
+        <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-primary btn-lg btn-full" onclick="openConfirmFinishModal()" ${(!savedRec || isRecActive || isRecBusy) ? 'style="opacity:0.65;"' : ''}>
+            ${savedRec ? 'Hoàn thành phiên học &amp; Lưu tiến độ' : 'Hoàn thành phiên học &amp; Lưu tiến độ (Cần lưu ghi âm trước)'}
+          </button>
+          <button type="button" class="btn btn-sm" onclick="completeWeekAndStartNext()">${st.currentWeek >= 11 ? 'Hoàn thành Tuần 11 &amp; Bắt đầu chu kỳ mới →' : `Hoàn thành tuần ${st.currentWeek} &amp; Sang tuần mới →`}</button>
+        </div>
+      `;
+
+      return html;
+    }
+
+    function renderStudentControlTab() {
+      const st = appState.student.state;
+      return `
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">Điều chỉnh lịch học</h2>
+          <p class="section-desc" style="margin-bottom:18px;">Thay đổi ngày, phiên học, quỹ thời gian hoặc báo lỡ phiên trước để hệ thống tự động sắp xếp lại bài tập.</p>
+
+          <div class="field-group">
+            <label class="field-label">Ngày học trong tuần (1–6)</label>
+            <div class="day-grid">
+              ${[1, 2, 3, 4, 5, 6].map(d => `<button type="button" class="pill-btn ${st.currentDay === d ? 'active' : ''}" onclick="appState.student.state.currentDay=${d}; render();">Ngày ${d}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Phiên học</label>
+            <div class="option-grid">
+              <button type="button" class="option-card ${st.selectedSession === 1 ? 'active' : ''}" onclick="appState.student.state.selectedSession=1; render();">
+                <span class="option-card-title">Set 1 (Sáng)</span>
+                <span class="option-card-sub">Ôn sau ngủ · Ôn giãn cách tuần cũ</span>
+              </button>
+              <button type="button" class="option-card ${st.selectedSession === 2 ? 'active' : ''}" onclick="appState.student.state.selectedSession=2; render();">
+                <span class="option-card-title">Set 2 (Tối)</span>
+                <span class="option-card-sub">Học mới trước khi ngủ · Bài về nhà</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Quỹ thời gian hôm nay</label>
+            <div class="option-grid">
+              <button type="button" class="option-card ${st.timeBudget === 30 ? 'active' : ''}" onclick="appState.student.state.timeBudget=30; render();">
+                <span class="option-card-title">30 phút (Chuẩn)</span>
+                <span class="option-card-sub">Đầy đủ các chặng của phiên</span>
+              </button>
+              <button type="button" class="option-card ${st.timeBudget === 15 ? 'active' : ''}" onclick="appState.student.state.timeBudget=15; render();">
+                <span class="option-card-title">15 phút (Bận rộn)</span>
+                <span class="option-card-sub">Giữ lại chặng ưu tiên nhất</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Tình trạng phiên học trước đó</label>
+            <div class="option-grid">
+              <button type="button" class="option-card ${st.prevStatus !== 'missed' ? 'active' : ''}" onclick="appState.student.state.prevStatus='done'; render();">
+                <span class="option-card-title">Đã làm xong bình thường</span>
+                <span class="option-card-sub">Đi tiếp đúng nhịp giãn cách</span>
+              </button>
+              <button type="button" class="option-card ${st.prevStatus === 'missed' ? 'active' : ''}" onclick="appState.student.state.prevStatus='missed'; render();">
+                <span class="option-card-title">Bận chưa làm kịp phiên trước</span>
+                <span class="option-card-sub">Đẩy phần bài nợ lên ưu tiên bù trước</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+            <button type="button" class="btn btn-primary" onclick="applyControlPanelChanges()">Áp dụng &amp; Mở phiên học</button>
+            <button type="button" class="btn" onclick="restartWeekWizardManually()">Thiết lập lại từ đầu tuần này</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStudentProgressTab() {
+      const stu = appState.student;
+      const st = stu.state;
+      const info = getPartInfo(st.currentWeek || 1);
+      const setsDoneCount = Object.keys(st.setsDone || {}).filter(k => st.setsDone[k]).length;
+      const weakItems = getWeakItemsForWeek(st);
+
+      const renderEditList = (sec, arr) => arr.length ? arr.map((t, i) => `
+        <div class="topic-3col-row">
+          <input type="text" class="input" value="${esc(t.title)}" oninput="appState.student.state.topics.${sec}[${i}].title=this.value;" onchange="appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent();" />
+          <input type="number" min="1" max="25" class="input tabular" value="${t.count}" onchange="appState.student.state.topics.${sec}[${i}].count=clampNum(this.value,1,25); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();" />
+          <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" onchange="appState.student.state.topics.${sec}[${i}].startNum=clampNum(this.value,1,50); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();" />
+          <button type="button" class="btn-icon" onclick="appState.student.state.topics.${sec}.splice(${i},1); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();">&times;</button>
+        </div>
+      `).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có chủ đề nào.</p>`;
+
+      return `
+        <div class="kpi-grid cols-3">
+          <div class="kpi-card">
+            <div class="kpi-label">Phiên 30 phút đã xong</div>
+            <div class="kpi-val tabular">${setsDoneCount} / 12 phiên</div>
+            <div class="kpi-sub">Mỗi ngày 2 phiên × 6 ngày</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng phút 7 ngày qua</div>
+            <div class="kpi-val tabular">${stu.weeklyMinutes || 0} phút</div>
+            <div class="kpi-sub">Hôm nay: ${stu.lastStudyDate === getTodayDateStr() ? (stu.todayMinutes || 0) : 0} phút</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Câu còn vấp tuần ${st.currentWeek}</div>
+            <div class="kpi-val tabular">${weakItems.length} câu</div>
+            <div class="kpi-sub">Tự gom ôn cuối tuần</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <div>
+              <h2 class="section-title">Tiến độ học hiện tại</h2>
+              <p class="section-desc">Tuần ${st.currentWeek} (${info.label}) · 2 phiên/ngày xuyên suốt 6 ngày</p>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="copyWeeklyReport()">Sao chép báo cáo tuần</button>
+          </div>
+
+          <div class="checklist-grid">
+            ${[1, 2, 3, 4, 5, 6].map(d => {
+              const s1 = !!(st.setsDone && st.setsDone[`d${d}_s1`]);
+              const s2 = !!(st.setsDone && st.setsDone[`d${d}_s2`]);
+              return `
+                <div class="day-check-col">
+                  <div class="day-check-label">Ngày ${d}</div>
+                  <div class="check-cell ${s1 ? 'done' : ''}">${s1 ? '✓ Sáng' : 'Sáng (30p)'}</div>
+                  <div class="check-cell ${s2 ? 'done' : ''}">${s2 ? '✓ Tối' : 'Tối (30p)'}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">Danh sách đề tuần ${st.currentWeek}</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Bạn có thể cập nhật lại tên chủ đề, <strong>Số câu hỏi</strong> hoặc <strong>Từ câu hỏi số</strong> bất cứ lúc nào.</p>
+
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--teal);">1. Bài tập chuẩn bị trên lớp</div>
+          <div class="topic-3col-header">
+            <div>Tên chủ đề</div>
+            <div>Số câu hỏi</div>
+            <div>Từ câu hỏi số</div>
+            <div></div>
+          </div>
+          ${renderEditList('prep', st.topics.prep || [])}
+          <button type="button" class="btn btn-sm" style="margin-bottom:18px;" onclick="appState.student.state.topics.prep.push({id:genId('p'),title:'',count:5,startNum:1}); render();">+ Thêm chủ đề trên lớp</button>
+
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--blue);">2. Bài tập về nhà (Chủ đề mới)</div>
+          <div class="topic-3col-header">
+            <div>Tên chủ đề</div>
+            <div>Số câu hỏi</div>
+            <div>Từ câu hỏi số</div>
+            <div></div>
+          </div>
+          ${renderEditList('hw', st.topics.hw || [])}
+          <button type="button" class="btn btn-sm" onclick="appState.student.state.topics.hw.push({id:genId('h'),title:'',count:4,startNum:1}); render();">+ Thêm chủ đề về nhà</button>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:6px;">Câu còn vấp đã đánh dấu (${weakItems.length})</h2>
+          ${weakItems.length ? `
+            <div class="weak-chip-list">
+              ${weakItems.map(x => `<button type="button" class="q-chip is-weak" onclick="toggleWeakQuestion(${st.currentWeek}, '${esc(x.section)}', '${esc(x.topicId)}', ${x.qNum})" title="Bấm để bỏ đánh dấu">${esc(x.topicTitle)} · ${info.unit} ${x.qNum} &times;</button>`).join('')}
+            </div>
+          ` : `<p class="section-desc">Chưa có câu nào bị đánh dấu vấp trong tuần này.</p>`}
+        </section>
+      `;
+    }
+
+    function renderStudentGuideTab() {
+      return `
+        <div class="banner banner-teal" style="margin-bottom:16px;">
+          <div><strong>Mục tiêu của website:</strong> Giúp em tự quản lý tiến độ làm bài tập và sắp xếp thời gian luyện Speaking một cách logic, chuẩn sư phạm dựa trên các nghiên cứu thực nghiệm về Tiếp thu Ngôn ngữ thứ hai (SLA) và Tâm lý học nhận thức.</div>
+        </div>
+
+        <section class="card">
+          <div style="margin-bottom:12px;">
+            <span class="pill pill-teal">I. Cơ sở khoa học &amp; Nguyên tắc sư phạm</span>
+          </div>
+
+          <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+            <h3 class="section-title" style="margin-bottom:4px;">1. Tách 2 phiên học qua giấc ngủ (Sleep-Dependent Consolidation)</h3>
+            <p class="section-desc" style="color:var(--text-secondary);">
+              Nghiên cứu của <strong>Mazza &amp; cộng sự (2016)</strong> chỉ ra rằng việc chèn một giấc ngủ vào giữa hai lần học cùng một nội dung giúp giảm một nửa công sức lặp lại và cải thiện rõ rệt trí nhớ dài hạn (từ 1 tuần đến 6 tháng) so với việc học dồn trong cùng một buổi. Vì vậy, 1 giờ học mỗi ngày luôn được tách thành <strong>2 phiên × 30 phút</strong> cách nhau 6–10 tiếng theo nhịp <em>"Tối nạp mới → Ngủ → Sáng ôn lại"</em>.
+            </p>
+          </div>
+
+          <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+            <h3 class="section-title" style="margin-bottom:4px;">2. Luyện tập giãn cách &amp; Lặp lại nhiệm vụ nói (Spaced &amp; Task Repetition)</h3>
+            <p class="section-desc" style="color:var(--text-secondary);">
+              Khoảng giãn cách tối ưu giữa các lần lặp nằm ở mức <strong>10%–30%</strong> khoảng thời gian cần ghi nhớ. Để nhớ chắc trong chu kỳ 6 ngày trước buổi học kế tiếp, mỗi cụm câu được lặp cách nhau <strong>1–2 ngày</strong>. Để giữ phản xạ xuyên suốt 11 tuần và giảm ngập ngừng khi nói, hệ thống trích cố định <strong>12%–15% thời lượng</strong> (5–10 phút đầu Set Sáng) để ôn lại bài của <strong>Tuần trước (cách 7 ngày)</strong> và <strong>3 tuần trước (cách 21 ngày)</strong>.
+            </p>
+          </div>
+
+          <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+            <h3 class="section-title" style="margin-bottom:4px;">3. Giảm quá tải trí nhớ làm việc &amp; Giữ trọn mạch chủ đề (Cognitive Load &amp; Chunking)</h3>
+            <p class="section-desc" style="color:var(--text-secondary);">
+              Trí nhớ làm việc chỉ xử lý hiệu quả khoảng <strong>3–5 đơn vị thông tin mới</strong> cùng lúc. Thay vì dồn toàn bộ 15 câu vào 1–2 ngày gây ngợp, hệ thống tự động xé nhỏ theo từng cụm vừa sức: giữ trọn mạch các chủ đề vừa, chỉ gom chủ đề quá ngắn (1–2 câu) cho đủ tải, tách chủ đề quá dài thành <em>Phần 1 / Phần 2</em> mà không cắt chéo sang chủ đề khác, đồng thời tách hẳn <strong>Bài về nhà (chủ đề mới)</strong> sang khung giờ riêng để tránh nhiễu trí nhớ.
+            </p>
+          </div>
+
+          <div style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+            <h3 class="section-title" style="margin-bottom:4px;">4. Từ luyện theo khối đến trộn xen kẽ (Blocked → Interleaved Practice)</h3>
+            <p class="section-desc" style="color:var(--text-secondary);">
+              Theo các nghiên cứu SLA của <strong>Nakata &amp; Suzuki (2019)</strong> và <strong>Suzuki (2021)</strong>, ở giai đoạn Band 4.0 → 5.5, người học cần luyện theo từng khối chủ đề riêng biệt vào đầu tuần (<strong>Học mới / Ôn sau ngủ</strong>) để ổn định mạch nói và giảm áp lực xử lý; đến cuối tuần (Ngày 5–6) mới chuyển sang <strong>Trộn đề</strong> xen kẽ giữa các chủ đề để tạo "khó khăn có lợi" (desirable difficulty), giúp tăng độ chính xác và khả năng phản xạ thật.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="section-title" style="margin-bottom:4px;">5. Điều chỉnh tải theo từng Part &amp; Cơ chế bù bài chống sót</h3>
+            <p class="section-desc" style="color:var(--text-secondary);">
+              • <strong>Tuần 1–3 (Part 1):</strong> Câu trả lời ngắn → cụm nạp tối đa 5–6 câu, lặp 4–5 lần/tuần.<br/>
+              • <strong>Tuần 4–6 (Part 3):</strong> Lập luận dài hơn → hạ cụm nạp xuống 3–4 câu, lặp 4 lần/tuần.<br/>
+              • <strong>Tuần 7–11 (Part 2 — Cue Card):</strong> Bài nói 2 phút → chuyển sang 3 vòng chạm sâu và rộng hơn.<br/>
+              • Khi em bận (chọn <strong>15 phút</strong>) hoặc lỡ phiên trước, hệ thống tự động đẩy phần <em>Ôn sau ngủ</em> và <em>Học mới còn nợ</em> lên ưu tiên để không bị bỏ sót bài.
+            </p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="margin-bottom:12px;">
+            <span class="pill pill-blue">II. Mẹo sử dụng nhanh hằng ngày</span>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <strong style="font-size:14px;">1. Chỉ nhập số câu hỏi còn lại nếu đã làm trước</strong>
+            <p class="section-desc">VD: Chủ đề có 15 câu, em đã làm 5 câu đầu và còn 6 câu tiếp theo → nhập <strong>Số câu hỏi: 6</strong> và <strong>Từ câu hỏi số: 6</strong> để hệ thống chia đúng từ Câu 6–11.</p>
+          </div>
+          <div style="margin-bottom:12px;">
+            <strong style="font-size:14px;">2. Đánh dấu câu vấp ngay khi luyện</strong>
+            <p class="section-desc">Câu nào còn ngập ngừng, bấm <strong>Đánh dấu câu vấp</strong>. Hệ thống sẽ tự gom lại để em ôn kỹ vào cuối tuần và ưu tiên nhắc lại ở các mốc ôn tuần cũ.</p>
+          </div>
+          <div>
+            <strong style="font-size:14px;">3. Đồng bộ tự động khi đổi thiết bị</strong>
+            <p class="section-desc">Khi chuyển sang điện thoại hoặc máy tính khác, chỉ cần chọn đúng <strong>Lớp học</strong>, nhập đúng <strong>Họ và tên</strong> và <strong>3 số cuối SĐT</strong> để giữ nguyên tiến độ.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    // E. TEACHER DASHBOARD (4 TABS)
+    function renderTeacherShell() {
+      const tab = appState.teacherTab;
+      let bodyHtml = '';
+      if (tab === 'students') bodyHtml = renderTeacherStudentsTab();
+      else if (tab === 'classes') bodyHtml = renderTeacherClassesTab();
+      else if (tab === 'templates') bodyHtml = renderTeacherTemplatesTab();
+      else bodyHtml = renderTeacherFirebaseTab();
+
+      return `
+        <header class="app-header">
+          <div class="header-inner">
+            <div class="header-top">
+              <div class="header-brand">
+                <h1 class="app-title">Bảng Quản Lý Giáo Viên</h1>
+                ${renderConnectionPill()}
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-sm" onclick="handleLogout()">Đăng xuất</button>
+              </div>
+            </div>
+            <nav class="nav-tabs" aria-label="Điều hướng giáo viên">
+              <button type="button" class="nav-tab ${tab === 'students' ? 'active' : ''}" onclick="appState.teacherTab='students'; render();">Theo dõi Học viên</button>
+              <button type="button" class="nav-tab ${tab === 'classes' ? 'active' : ''}" onclick="appState.teacherTab='classes'; render();">Lớp học &amp; Danh sách</button>
+              <button type="button" class="nav-tab ${tab === 'templates' ? 'active' : ''}" onclick="appState.teacherTab='templates'; render();">Đề mẫu theo lớp &amp; tuần</button>
+              <button type="button" class="nav-tab ${tab === 'firebase' ? 'active' : ''}" onclick="appState.teacherTab='firebase'; render();">Cài đặt Firebase</button>
+            </nav>
+          </div>
+        </header>
+        <main class="main-container">
+          ${bodyHtml}
+        </main>
+      `;
+    }
+
+    function renderTeacherStudentsTab() {
+      const today = getTodayDateStr();
+      const list = getFilteredTeacherStudents();
+      const studiedToday = list.filter(s => s.lastStudyDate === today && (s.todayMinutes || 0) > 0).length;
+      const inactive2d = list.filter(s => s.lastStudyDate && daysBetween(s.lastStudyDate, today) >= 2).length;
+      const totalWeak = list.reduce((acc, s) => acc + (s.weakCount || 0), 0);
+
+      return `
+        ${!appState.classes.length ? `
+          <div class="banner banner-amber">
+            <div>Chưa có lớp học nào trên Firebase. Bạn có thể khởi tạo nhanh 2 lớp mẫu hoặc tự tạo lớp mới ở tab <strong>Lớp học &amp; Danh sách</strong>.</div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="seedDemoClassesToFirebase()">Khởi tạo nhanh 2 lớp mẫu (K1, K2)</button>
+          </div>
+        ` : ''}
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng học viên</div>
+            <div class="kpi-val tabular">${list.length}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Đã học hôm nay</div>
+            <div class="kpi-val tabular" style="color:var(--teal);">${studiedToday}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Nghỉ ≥ 2 ngày</div>
+            <div class="kpi-val tabular" style="color:var(--danger);">${inactive2d}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng câu còn vấp</div>
+            <div class="kpi-val tabular" style="color:var(--amber-dark);">${totalWeak}</div>
+          </div>
+        </div>
+
+        <section class="card card-tight" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <select class="select" style="max-width:220px;" onchange="appState.teacherClassId=this.value; render();">
+            <option value="ALL" ${appState.teacherClassId === 'ALL' || !appState.teacherClassId ? 'selected' : ''}>Tất cả các lớp (${appState.classes.length})</option>
+            ${appState.classes.map(c => `<option value="${esc(c.id)}" ${appState.teacherClassId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+          </select>
+          <input id="teacher-search-input" type="text" class="input" style="flex:1; min-width:180px;" value="${esc(appState.teacherSearch)}" placeholder="Tìm theo tên hoặc 3 số cuối SĐT..." oninput="appState.teacherSearch=this.value; render();" />
+          <button type="button" class="btn btn-sm" onclick="teacherExportCsv()">Xuất file CSV</button>
+        </section>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Học viên</th>
+                <th>Tuần / Ngày</th>
+                <th>Phiên đã xong</th>
+                <th>Phút hôm nay / 7 ngày</th>
+                <th>Ghi âm</th>
+                <th>Câu vấp</th>
+                <th>Trạng thái</th>
+                <th style="text-align:right;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.length ? list.map(s => {
+                const status = getActivityStatus(s, today);
+                const minsToday = s.lastStudyDate === today ? (s.todayMinutes || 0) : 0;
+                const recCnt = s.recordingsCount || Object.keys((s.state && s.state.recordingsMeta) || {}).length;
+                return `
+                  <tr>
+                    <td>
+                      <strong>${esc(s.name)}</strong>
+                      <div class="section-desc" style="font-size:12px;">${esc(s.classId)} · ***${esc(s.phone3)}</div>
+                    </td>
+                    <td class="tabular">Tuần ${s.currentWeek || 1} · Ngày ${s.currentDay || 1}</td>
+                    <td class="tabular"><strong>${s.setsDoneCount || 0}</strong> / 12</td>
+                    <td class="tabular">${minsToday}p / <strong>${s.weeklyMinutes || 0}p</strong></td>
+                    <td class="tabular">
+                      ${recCnt ? `<button type="button" class="pill pill-teal" style="cursor:pointer;" onclick="openStudentDetailModal('${esc(s.id)}')">${recCnt} bản ghi</button>` : '<span class="section-desc">0</span>'}
+                    </td>
+                    <td class="tabular">${s.weakCount ? `<span class="pill pill-amber">${s.weakCount} câu</span>` : '<span class="section-desc">0</span>'}</td>
+                    <td><span class="pill ${status.badge}">${esc(status.label)}</span></td>
+                    <td style="text-align:right; white-space:nowrap;">
+                      <button type="button" class="btn btn-sm" onclick="openStudentDetailModal('${esc(s.id)}')">Chi tiết</button>
+                      <button type="button" class="btn btn-sm btn-danger-ghost" style="margin-left:4px;" onclick="teacherConfirmDeleteStudent('${esc(s.id)}', '${esc(s.name)}')">Xóa</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('') : `
+                <tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted);">Chưa có học viên nào khớp bộ lọc.</td></tr>
+              `}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderTeacherClassesTab() {
+      return `
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">Tạo lớp học mới</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Mỗi lớp có thể tùy chọn chế độ Mở (ai có link đều vào được) hoặc Giới hạn theo danh sách (Whitelist).</p>
+          <form onsubmit="teacherCreateClass(event)" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input id="new-cls-id" type="text" class="input" style="max-width:150px;" placeholder="Mã lớp (VD: K3)" />
+            <input id="new-cls-name" type="text" class="input" style="flex:1; min-width:200px;" placeholder="Tên lớp (VD: K3 — Tối T3/T6)" />
+            <button type="submit" class="btn btn-primary">+ Tạo lớp</button>
+          </form>
+        </section>
+
+        ${!appState.classes.length ? `
+          <section class="card" style="text-align:center;">
+            <p class="section-desc" style="margin-bottom:12px;">Chưa có lớp học nào trên hệ thống.</p>
+            <button type="button" class="btn btn-primary" onclick="seedDemoClassesToFirebase()">Khởi tạo nhanh 2 lớp mẫu (K1, K2)</button>
+          </section>
+        ` : appState.classes.map(c => `
+          <section class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <div>
+                <h3 class="section-title">${esc(c.name)} <span class="pill pill-slate" style="margin-left:6px;">Mã: ${esc(c.id)}</span></h3>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger-ghost" onclick="teacherConfirmDeleteClass('${esc(c.id)}')">Xóa lớp</button>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong style="font-size:14px;">Giới hạn danh sách lớp (Whitelist)</strong>
+                <div class="section-desc">${c.whitelistEnabled ? 'ĐANG BẬT — Chỉ học viên có tên &amp; 3 số SĐT bên dưới mới được vào lớp.' : 'ĐANG TẮT — Học viên chỉ cần chọn lớp, gõ tên &amp; 3 số cuối SĐT là vào học ngay.'}</div>
+              </div>
+              <button type="button" class="btn btn-sm ${c.whitelistEnabled ? 'btn-primary' : ''}" onclick="teacherToggleWhitelist('${esc(c.id)}')">${c.whitelistEnabled ? 'Đang BẬT' : 'Đang TẮT'}</button>
+            </div>
+
+            ${c.whitelistEnabled ? `
+              <div style="margin-bottom:12px;">
+                <div style="font-size:13px; font-weight:600; margin-bottom:6px;">Danh sách được phép vào lớp (${(c.whitelist || []).length}):</div>
+                ${(c.whitelist && c.whitelist.length) ? c.whitelist.map((w, idx) => `
+                  <div class="group-row">
+                    <span><strong>${esc(w.name)}</strong> · <span class="tabular">***${esc(w.phone3)}</span></span>
+                    <button type="button" class="btn-icon" onclick="teacherRemoveWhitelist('${esc(c.id)}', ${idx})">&times;</button>
+                  </div>
+                `).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có học viên nào trong danh sách.</p>`}
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                <input id="wl-name-${esc(c.id)}" type="text" class="input" style="flex:1; min-width:160px;" placeholder="Họ tên học viên" />
+                <input id="wl-p3-${esc(c.id)}" type="text" maxlength="3" inputmode="numeric" class="input tabular" style="max-width:130px;" placeholder="3 số cuối SĐT" />
+                <button type="button" class="btn btn-sm btn-primary" onclick="teacherAddWhitelistSingle('${esc(c.id)}')">+ Thêm</button>
+              </div>
+
+              <details>
+                <summary class="text-link" style="font-size:13px; cursor:pointer;">Dán nhanh nhiều học viên cùng lúc</summary>
+                <div style="margin-top:8px;">
+                  <textarea id="wl-bulk-${esc(c.id)}" class="textarea" placeholder="Mỗi dòng 1 người theo mẫu:&#10;Minh Anh - 482&#10;Quốc Bảo - 315"></textarea>
+                  <button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="teacherBulkAddWhitelist('${esc(c.id)}')">Thêm hàng loạt</button>
+                </div>
+              </details>
+            ` : ''}
+          </section>
+        `).join('')}
+      `;
+    }
+
+    function renderTeacherTemplatesTab() {
+      if (!appState.classes.length) {
+        return `<section class="card"><p class="section-desc">Vui lòng tạo ít nhất 1 lớp ở tab <strong>Lớp học &amp; Danh sách</strong> trước.</p></section>`;
+      }
+      if (!appState.classes.some(c => c.id === appState.teacherClassId)) {
+        appState.teacherClassId = appState.classes[0].id;
+      }
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId);
+      const w = appState.teacherTemplateWeek || 1;
+      const tpl = teacherGetTemplateWeekObj(cls, w);
+      const info = getPartInfo(w);
+
+      const renderTplRows = (field, arr) => arr.length ? arr.map((t, i) => `
+        <div class="topic-3col-row">
+          <input type="text" class="input" value="${esc(t.title)}" oninput="appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}[${i}].title=this.value" />
+          <input type="number" min="1" max="25" class="input tabular" value="${t.count}" oninput="appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}[${i}].count=clampNum(this.value,1,25)" />
+          <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" oninput="appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}[${i}].startNum=clampNum(this.value,1,50)" />
+          <button type="button" class="btn-icon" onclick="appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}.splice(${i},1); render();">&times;</button>
+        </div>
+      `).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có chủ đề mẫu.</p>`;
+
+      return `
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">Đề mẫu theo lớp &amp; tuần (Tùy chọn)</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Học viên vẫn tự nhập danh sách cá nhân ở bước Thiết lập, nhưng nếu lớp có đề mẫu sẵn thì học viên sẽ có thêm nút <em>Điền nhanh đề mẫu lớp</em> để tiết kiệm thời gian.</p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <select class="select" style="max-width:240px;" onchange="appState.teacherClassId=this.value; render();">
+              ${appState.classes.map(c => `<option value="${esc(c.id)}" ${c.id === cls.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+            </select>
+            <select class="select" style="max-width:220px;" onchange="appState.teacherTemplateWeek=parseInt(this.value,10); render();">
+              ${[1,2,3,4,5,6,7,8,9,10,11].map(wk => `<option value="${wk}" ${wk === w ? 'selected' : ''}>Tuần ${wk} (${getPartInfo(wk).label})</option>`).join('')}
+            </select>
+          </div>
+
+          <div style="font-size:13px; font-weight:700; color:var(--teal); margin-bottom:8px;">1. Bài tập trên lớp (${info.label})</div>
+          <div class="topic-3col-header"><div>Tên chủ đề</div><div>Số câu hỏi</div><div>Từ câu hỏi số</div><div></div></div>
+          ${renderTplRows('prepTopics', tpl.prepTopics)}
+          <button type="button" class="btn btn-sm" style="margin-bottom:18px;" onclick="teacherGetTemplateWeekObj(appState.classes.find(x=>x.id==='${esc(cls.id)}'), ${w}).prepTopics.push({id:genId('tp'),title:'',count:5,startNum:1}); render();">+ Thêm chủ đề trên lớp</button>
+
+          <div style="font-size:13px; font-weight:700; color:var(--blue); margin-bottom:8px;">2. Bài tập về nhà</div>
+          <div class="topic-3col-header"><div>Tên chủ đề</div><div>Số câu hỏi</div><div>Từ câu hỏi số</div><div></div></div>
+          ${renderTplRows('hwTopics', tpl.hwTopics)}
+          <button type="button" class="btn btn-sm" onclick="teacherGetTemplateWeekObj(appState.classes.find(x=>x.id==='${esc(cls.id)}'), ${w}).hwTopics.push({id:genId('th'),title:'',count:4,startNum:1}); render();">+ Thêm chủ đề về nhà</button>
+
+          <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border);">
+            <button type="button" class="btn btn-primary" onclick="teacherSaveTemplateWeek()">Lưu đề mẫu Tuần ${w} lên Firebase</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTeacherFirebaseTab() {
+      const stuCount = Object.keys(appState.studentsMap || {}).length;
+      return `
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <div>
+              <h2 class="section-title">Trạng thái kết nối Firebase Cloud Firestore</h2>
+              <p class="section-desc">Đồng bộ thời gian thực giữa điện thoại học viên và bảng quản lý giáo viên.</p>
+            </div>
+            ${renderConnectionPill()}
+          </div>
+
+          <div class="group-row" style="margin-bottom:14px;">
+            <div>
+              <strong>Dự án:</strong> ${fb.projectId ? esc(fb.projectId) : 'Chưa gắn cấu hình'} ·
+              <strong>Nguồn:</strong> ${fb.source === 'hardcoded' ? 'Đã gắn sẵn trong HTML' : (fb.source === 'temp' ? 'Cấu hình thử nghiệm trên trình duyệt' : 'Demo cục bộ')}
+              <div class="section-desc">Dữ liệu hiện có: <strong>${appState.classes.length} lớp học</strong> · <strong>${stuCount} hồ sơ học viên</strong></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="seedDemoClassesToFirebase()">Khởi tạo nhanh 2 lớp mẫu (K1, K2) &amp; đề mẫu</button>
+          </div>
+
+          ${fb.errorText ? `<div class="error-msg">Lỗi gần nhất: ${esc(fb.errorText)}</div>` : ''}
+        </section>
+
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <h3 class="section-title">Firestore Security Rules chuẩn</h3>
+            <button type="button" class="btn btn-sm" onclick="copyTextToClipboard(FIRESTORE_RULES_SNIPPET, 'Đã sao chép Firestore Rules!')">Sao chép Rules</button>
+          </div>
+          <div class="code-block">${esc(FIRESTORE_RULES_SNIPPET)}</div>
+        </section>
+
+        <section class="card">
+          <h3 class="section-title" style="margin-bottom:4px;">Thử nhanh cấu hình Firebase khác (tùy chọn)</h3>
+          <p class="section-desc" style="margin-bottom:10px;">Dán đoạn <code>const firebaseConfig = { ... };</code> nếu muốn chuyển tạm sang dự án Firebase khác trên trình duyệt này.</p>
+          <textarea id="fb-config-input" class="textarea" placeholder="const firebaseConfig = { apiKey: &quot;...&quot;, projectId: &quot;...&quot; };"></textarea>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="teacherSaveTempFirebaseConfig()">Áp dụng cấu hình tạm</button>
+            <button type="button" class="btn btn-sm" onclick="teacherResetTempFirebaseConfig()">Khôi phục mặc định trong HTML</button>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 9. ROOT RENDER & BOOTSTRAP
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      if (appState.role === null) {
+        root.innerHTML = renderLoginView();
+      } else if (appState.role === 'teacher') {
+        root.innerHTML = renderTeacherShell();
+      } else if (appState.role === 'student' && appState.student) {
+        const st = appState.student.state;
+        if (!st.weekSetupDone) {
+          root.innerHTML = renderStudentWizardShell();
+        } else if (st.readyGatePending) {
+          root.innerHTML = renderCleanReadyGateShell();
+        } else {
+          root.innerHTML = renderStudentShell();
+        }
+      } else {
+        root.innerHTML = renderLoginView();
+      }
+    }
+
+    async function bootstrap() {
+      const root = document.getElementById('app');
+      if (root) {
+        root.innerHTML = `<div class="login-shell"><p class="section-desc">Đang kết nối dữ liệu...</p></div>`;
+      }
+
+      await initFirebaseAndListeners();
+
+      // Khôi phục phiên đăng nhập gần nhất (nếu có)
+      try {
+        const savedRaw = localStorage.getItem(SESSION_KEY);
+        if (savedRaw) {
+          const saved = JSON.parse(savedRaw);
+          if (saved.role === 'teacher') {
+            appState.role = 'teacher';
+            if (appState.classes.length) appState.teacherClassId = appState.classes[0].id;
+          } else if (saved.role === 'student' && saved.studentId) {
+            let stu = appState.studentsMap[saved.studentId];
+            if (!stu && fb.connected && fb.db) {
+              const snap = await fb.db.collection('students').doc(saved.studentId).get();
+              if (snap.exists) stu = { id: snap.id, ...snap.data() };
+            }
+            if (stu) {
+              stu.state = { ...createEmptyStudentState(1), ...(stu.state || {}) };
+              appState.role = 'student';
+              appState.student = stu;
+              if (!stu.state.weekSetupDone) initWizardDraftFromState(stu.state);
+              else if (!stu.state.pendingTransition) stu.state.readyGatePending = true;
+            }
+          }
+        }
+      } catch (e) {}
+
+      render();
+    }
+
+    window.onload = function () {
+      bootstrap();
+    };
+  </script>
+</body>
+</html>
